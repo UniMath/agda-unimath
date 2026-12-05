@@ -27,8 +27,9 @@ open import ring-theory.rings
 
 ## Definitions
 
-A [grid](linear-algebra.grids.md) on a [ring](ring-theory.rings.md) is a grid
-whose elements are elements of the ring.
+A {{#concept "grid" Disambiguation="on a ring" Agda=grid-Ring}} on a
+[ring](ring-theory.rings.md) is a [grid](linear-algebra.grids.md) whose elements
+are elements of the ring.
 
 ### Grids
 

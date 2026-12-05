@@ -11,8 +11,10 @@ open import elementary-number-theory.natural-numbers
 
 open import foundation.action-on-identifications-binary-functions
 open import foundation.dependent-pair-types
+open import foundation.equivalences
 open import foundation.function-extensionality
 open import foundation.function-types
+open import foundation.functoriality-function-types
 open import foundation.homotopies
 open import foundation.identity-types
 open import foundation.postcomposition-functions
@@ -64,4 +66,17 @@ module _
     (n : ℕ) → (A → B → C) →
     fin-sequence A n → fin-sequence B n → fin-sequence C n
   binary-map-fin-sequence n f v w i = f (v i) (w i)
+```
+
+### If `A ≃ B`, `fin-sequence A n ≃ fin-sequence B n`
+
+```agda
+module _
+  {l1 l2 : Level} {A : UU l1} {B : UU l2}
+  (n : ℕ)
+  where
+
+  equiv-fin-sequence :
+    A ≃ B → fin-sequence A n ≃ fin-sequence B n
+  equiv-fin-sequence = equiv-function-type B id-equiv
 ```

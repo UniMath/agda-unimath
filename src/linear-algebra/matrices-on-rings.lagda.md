@@ -27,8 +27,9 @@ open import univalent-combinatorics.standard-finite-types
 
 ## Idea
 
-A [matrix](linear-algebra.matrices.md) on a [ring](ring-theory.rings.md) is a
-matrix whose elements are elements of the ring.
+A {{#concept "matrix" Disambiguation="on a ring" Agda=matrix-Ring}} on a
+[ring](ring-theory.rings.md) is a [matrix](linear-algebra.matrices.md) whose
+elements are elements of the ring.
 
 ## Definition
 
