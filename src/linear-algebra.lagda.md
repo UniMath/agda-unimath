@@ -21,11 +21,11 @@ open import linear-algebra.dependent-products-left-modules-commutative-rings pub
 open import linear-algebra.dependent-products-left-modules-rings public
 open import linear-algebra.dependent-products-real-vector-spaces public
 open import linear-algebra.dependent-products-vector-spaces public
-open import linear-algebra.diagonal-grids-on-rings public
 open import linear-algebra.difference-linear-maps-left-modules-commutative-rings public
 open import linear-algebra.difference-linear-maps-left-modules-rings public
 open import linear-algebra.dot-product-standard-euclidean-vector-spaces public
 open import linear-algebra.duals-left-modules-commutative-rings public
+open import linear-algebra.equivalence-matrices-grids public
 open import linear-algebra.finite-sequences-in-abelian-groups public
 open import linear-algebra.finite-sequences-in-commutative-monoids public
 open import linear-algebra.finite-sequences-in-commutative-rings public

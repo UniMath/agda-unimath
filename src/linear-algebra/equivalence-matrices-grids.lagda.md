@@ -7,17 +7,20 @@ module linear-algebra.equivalence-matrices-grids where
 <details><summary>Imports</summary>
 
 ```agda
-open import linear-algebra.matrices
-open import linear-algebra.grids
-open import lists.finite-sequences
 open import elementary-number-theory.natural-numbers
-open import lists.tuples
+
+open import foundation.equivalences
+open import foundation.universe-levels
+
+open import linear-algebra.grids
+open import linear-algebra.matrices
+
 open import lists.equivalence-tuples-finite-sequences
+open import lists.finite-sequences
 open import lists.functoriality-finite-sequences
 open import lists.functoriality-tuples
 open import lists.functoriality-tuples-finite-sequences
-open import foundation.universe-levels
-open import foundation.equivalences
+open import lists.tuples
 ```
 
 </details>
