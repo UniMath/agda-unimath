@@ -33,10 +33,19 @@ open import foundation.universe-levels
 ## Idea
 
 The
-{{#concept "distance function" Disambiguation="between natural numbers" Agda=dist-ℕ}}
+{{#concept "distance function" Disambiguation="natural numbers" Agda=dist-ℕ}}
 between [natural numbers](elementary-number-theory.natural-numbers.md) measures
-how far two natural numbers are apart. In the agda-unimath library we often
-prefer to work with `dist-ℕ` over the partially defined subtraction operation.
+how far two natural numbers are apart. If the
+[inequality](elementary-number-theory.inequality-natural-numbers.md) $x \leq y$
+holds, then the distance between $x$ and $y$ is the unique natural number $d$
+equipped with an [identification](foundation-core.identity-types.md)
+$x + d = y$.
+
+**Note.** In the agda-unimath library, we often prefer to work with `dist-ℕ`
+over the subtraction operation, which is either partially defined or it returns
+nonsensical values. Not only is the distance function sensibly defined for any
+pair of natural numbers, but it also satisfies the more pleasant and predictable
+properties of a [metric](metric-spaces.metric-spaces.md).
 
 ## Definition
 
@@ -91,16 +100,16 @@ abstract
   is-one-dist-succ-ℕ' (succ-ℕ x) = is-one-dist-succ-ℕ' x
 ```
 
-### The distance function is commutative
+### The distance function is symmetric
 
 ```agda
 abstract
-  commutative-dist-ℕ :
+  symmetric-dist-ℕ :
     (m n : ℕ) → dist-ℕ m n ＝ dist-ℕ n m
-  commutative-dist-ℕ zero-ℕ zero-ℕ = refl
-  commutative-dist-ℕ zero-ℕ (succ-ℕ n) = refl
-  commutative-dist-ℕ (succ-ℕ m) zero-ℕ = refl
-  commutative-dist-ℕ (succ-ℕ m) (succ-ℕ n) = commutative-dist-ℕ m n
+  symmetric-dist-ℕ zero-ℕ zero-ℕ = refl
+  symmetric-dist-ℕ zero-ℕ (succ-ℕ n) = refl
+  symmetric-dist-ℕ (succ-ℕ m) zero-ℕ = refl
+  symmetric-dist-ℕ (succ-ℕ m) (succ-ℕ n) = symmetric-dist-ℕ m n
 ```
 
 ### The distance from zero
@@ -123,39 +132,39 @@ abstract
 ```agda
 abstract
   triangle-inequality-dist-ℕ :
-    (m n k : ℕ) → (dist-ℕ m n) ≤-ℕ ((dist-ℕ m k) +ℕ (dist-ℕ k n))
+    (m n k : ℕ) → dist-ℕ m n ≤-ℕ dist-ℕ m k +ℕ dist-ℕ k n
   triangle-inequality-dist-ℕ zero-ℕ zero-ℕ zero-ℕ = star
   triangle-inequality-dist-ℕ zero-ℕ zero-ℕ (succ-ℕ k) = star
   triangle-inequality-dist-ℕ zero-ℕ (succ-ℕ n) zero-ℕ =
     tr
-      ( leq-ℕ (succ-ℕ n))
+      ( succ-ℕ n ≤-ℕ_)
       ( inv (left-unit-law-add-ℕ (succ-ℕ n)))
       ( refl-leq-ℕ (succ-ℕ n))
   triangle-inequality-dist-ℕ zero-ℕ (succ-ℕ n) (succ-ℕ k) =
     concatenate-eq-leq-eq-ℕ
       ( inv (ap succ-ℕ (left-unit-law-dist-ℕ n)))
       ( triangle-inequality-dist-ℕ zero-ℕ n k)
-      ( ( ap (succ-ℕ ∘ (_+ℕ (dist-ℕ k n))) (left-unit-law-dist-ℕ k)) ∙
+      ( ( ap (succ-ℕ ∘ (_+ℕ dist-ℕ k n)) (left-unit-law-dist-ℕ k)) ∙
         ( inv (left-successor-law-add-ℕ k (dist-ℕ k n))))
   triangle-inequality-dist-ℕ (succ-ℕ m) zero-ℕ zero-ℕ = refl-leq-ℕ (succ-ℕ m)
   triangle-inequality-dist-ℕ (succ-ℕ m) zero-ℕ (succ-ℕ k) =
     concatenate-eq-leq-eq-ℕ
       ( inv (ap succ-ℕ (right-unit-law-dist-ℕ m)))
       ( triangle-inequality-dist-ℕ m zero-ℕ k)
-      ( ap (succ-ℕ ∘ ((dist-ℕ m k) +ℕ_)) (right-unit-law-dist-ℕ k))
+      ( ap (succ-ℕ ∘ (dist-ℕ m k +ℕ_)) (right-unit-law-dist-ℕ k))
   triangle-inequality-dist-ℕ (succ-ℕ m) (succ-ℕ n) zero-ℕ =
     concatenate-leq-eq-ℕ
       ( dist-ℕ m n)
       ( transitive-leq-ℕ
         ( dist-ℕ m n)
-        ( succ-ℕ ((dist-ℕ m zero-ℕ) +ℕ (dist-ℕ zero-ℕ n)))
-        ( succ-ℕ (succ-ℕ ((dist-ℕ m zero-ℕ) +ℕ (dist-ℕ zero-ℕ n))))
-        ( succ-leq-ℕ (succ-ℕ ((dist-ℕ m zero-ℕ) +ℕ (dist-ℕ zero-ℕ n))))
+        ( succ-ℕ (dist-ℕ m zero-ℕ +ℕ dist-ℕ zero-ℕ n))
+        ( succ-ℕ (succ-ℕ (dist-ℕ m zero-ℕ +ℕ dist-ℕ zero-ℕ n)))
+        ( succ-leq-ℕ (succ-ℕ (dist-ℕ m zero-ℕ +ℕ dist-ℕ zero-ℕ n)))
         ( transitive-leq-ℕ
           ( dist-ℕ m n)
-          ( (dist-ℕ m zero-ℕ) +ℕ (dist-ℕ zero-ℕ n))
-          ( succ-ℕ ((dist-ℕ m zero-ℕ) +ℕ (dist-ℕ zero-ℕ n)))
-          ( succ-leq-ℕ ((dist-ℕ m zero-ℕ) +ℕ (dist-ℕ zero-ℕ n)))
+          ( dist-ℕ m zero-ℕ +ℕ dist-ℕ zero-ℕ n)
+          ( succ-ℕ (dist-ℕ m zero-ℕ +ℕ dist-ℕ zero-ℕ n))
+          ( succ-leq-ℕ (dist-ℕ m zero-ℕ +ℕ dist-ℕ zero-ℕ n))
           ( triangle-inequality-dist-ℕ m n zero-ℕ)))
       ( ( ap
           ( succ-ℕ ∘ succ-ℕ)
@@ -170,7 +179,7 @@ abstract
 ```agda
 abstract
   is-additive-right-inverse-dist-ℕ :
-    (x y : ℕ) → x ≤-ℕ y → x +ℕ (dist-ℕ x y) ＝ y
+    (x y : ℕ) → x ≤-ℕ y → x +ℕ dist-ℕ x y ＝ y
   is-additive-right-inverse-dist-ℕ zero-ℕ zero-ℕ H = refl
   is-additive-right-inverse-dist-ℕ zero-ℕ (succ-ℕ y) star =
     left-unit-law-add-ℕ (succ-ℕ y)
@@ -205,7 +214,7 @@ abstract
     is-additive-right-inverse-dist-ℕ x z H
 
   is-difference-dist-ℕ :
-    (x y : ℕ) → x ≤-ℕ y → x +ℕ (dist-ℕ x y) ＝ y
+    (x y : ℕ) → x ≤-ℕ y → x +ℕ dist-ℕ x y ＝ y
   is-difference-dist-ℕ zero-ℕ zero-ℕ H = refl
   is-difference-dist-ℕ zero-ℕ (succ-ℕ y) H = left-unit-law-add-ℕ (succ-ℕ y)
   is-difference-dist-ℕ (succ-ℕ x) (succ-ℕ y) H =
@@ -213,10 +222,80 @@ abstract
     ( ap succ-ℕ (is-difference-dist-ℕ x y H))
 
   is-difference-dist-ℕ' :
-    (x y : ℕ) → x ≤-ℕ y → (dist-ℕ x y) +ℕ x ＝ y
+    (x y : ℕ) → x ≤-ℕ y → dist-ℕ x y +ℕ x ＝ y
   is-difference-dist-ℕ' x y H =
     ( commutative-add-ℕ (dist-ℕ x y) x) ∙
     ( is-difference-dist-ℕ x y H)
+```
+
+### Transposing distances in additive equations
+
+```agda
+abstract
+  left-transpose-dist-add-leq-ℕ :
+    (a b c d : ℕ) → a ≤-ℕ b → b +ℕ c ＝ a +ℕ d → dist-ℕ a b +ℕ c ＝ d
+  left-transpose-dist-add-leq-ℕ zero-ℕ zero-ℕ c d H p =
+    p ∙ left-unit-law-add-ℕ d
+  left-transpose-dist-add-leq-ℕ zero-ℕ (succ-ℕ b) c d H p =
+    p ∙ left-unit-law-add-ℕ d 
+  left-transpose-dist-add-leq-ℕ (succ-ℕ a) (succ-ℕ b) c d H p =
+    left-transpose-dist-add-leq-ℕ a b c d H
+      ( is-injective-succ-ℕ
+        ( inv
+          ( left-successor-law-add-ℕ b c) ∙ p ∙ left-successor-law-add-ℕ a d))
+
+  left-transpose-dist-add-op-leq-ℕ :
+    (a b c d : ℕ) → b ≤-ℕ a → a +ℕ c ＝ b +ℕ d → dist-ℕ a b +ℕ c ＝ d
+  left-transpose-dist-add-op-leq-ℕ a b c d H p =
+    ap (_+ℕ c) (symmetric-dist-ℕ a b) ∙
+    left-transpose-dist-add-leq-ℕ b a c d H p
+
+  left-transpose-dist-add-leq-ℕ' :
+    (a b c d : ℕ) → a ≤-ℕ b → dist-ℕ a b +ℕ c ＝ d → b +ℕ c ＝ a +ℕ d
+  left-transpose-dist-add-leq-ℕ' zero-ℕ zero-ℕ c d H p =
+    p ∙ inv (left-unit-law-add-ℕ d)
+  left-transpose-dist-add-leq-ℕ' zero-ℕ (succ-ℕ b) c d H p =
+    p ∙ inv (left-unit-law-add-ℕ d)
+  left-transpose-dist-add-leq-ℕ' (succ-ℕ a) (succ-ℕ b) c d H p =
+    left-successor-law-add-ℕ b c ∙
+    left-transpose-dist-add-leq-ℕ' a b (succ-ℕ c) (succ-ℕ d) H (ap succ-ℕ p) ∙
+    inv (left-successor-law-add-ℕ a d)
+
+  left-transpose-dist-add-op-leq-ℕ' :
+    (a b c d : ℕ) → b ≤-ℕ a → dist-ℕ a b +ℕ c ＝ d → a +ℕ c ＝ b +ℕ d
+  left-transpose-dist-add-op-leq-ℕ' a b c d H p =
+    left-transpose-dist-add-leq-ℕ' b a c d H
+      ( ap (_+ℕ c) (symmetric-dist-ℕ b a) ∙ p)
+
+  right-transpose-dist-add-leq-ℕ :
+    (a b c d : ℕ) → a ≤-ℕ b → c +ℕ b ＝ d +ℕ a → c +ℕ dist-ℕ a b ＝ d
+  right-transpose-dist-add-leq-ℕ zero-ℕ zero-ℕ c d H p =
+    p
+  right-transpose-dist-add-leq-ℕ zero-ℕ (succ-ℕ b) c d H p =
+    p
+  right-transpose-dist-add-leq-ℕ (succ-ℕ a) (succ-ℕ b) c d H p =
+    right-transpose-dist-add-leq-ℕ a b c d H (is-injective-succ-ℕ p)
+
+  right-transpose-dist-add-op-leq-ℕ :
+    (a b c d : ℕ) → b ≤-ℕ a → c +ℕ a ＝ d +ℕ b → c +ℕ dist-ℕ a b ＝ d
+  right-transpose-dist-add-op-leq-ℕ a b c d H p =
+    ap (c +ℕ_) (symmetric-dist-ℕ a b) ∙
+    right-transpose-dist-add-leq-ℕ b a c d H p
+
+  right-transpose-dist-add-leq-ℕ' :
+    (a b c d : ℕ) → a ≤-ℕ b → c +ℕ dist-ℕ a b ＝ d → c +ℕ b ＝ d +ℕ a
+  right-transpose-dist-add-leq-ℕ' zero-ℕ zero-ℕ c d H p =
+    p
+  right-transpose-dist-add-leq-ℕ' zero-ℕ (succ-ℕ b) c d H p =
+    p
+  right-transpose-dist-add-leq-ℕ' (succ-ℕ a) (succ-ℕ b) c d H p =
+    ap succ-ℕ (right-transpose-dist-add-leq-ℕ' a b c d H p)
+
+  right-transpose-dist-add-op-leq-ℕ' :
+    (a b c d : ℕ) → b ≤-ℕ a → c +ℕ dist-ℕ a b ＝ d → c +ℕ a ＝ d +ℕ b
+  right-transpose-dist-add-op-leq-ℕ' a b c d H p =
+    right-transpose-dist-add-leq-ℕ' b a c d H
+      ( ap (c +ℕ_) (symmetric-dist-ℕ b a) ∙ p)
 ```
 
 ### The distance from `n` to `n + m` is `m`
@@ -227,7 +306,7 @@ abstract
   dist-add-ℕ x y = inv (rewrite-right-add-dist-ℕ x y (x +ℕ y) refl)
 
   dist-add-ℕ' : (x y : ℕ) → dist-ℕ (x +ℕ y) x ＝ y
-  dist-add-ℕ' x y = commutative-dist-ℕ (x +ℕ y) x ∙ dist-add-ℕ x y
+  dist-add-ℕ' x y = symmetric-dist-ℕ (x +ℕ y) x ∙ dist-add-ℕ x y
 ```
 
 ### If three elements are ordered linearly, then their distances add up
@@ -235,8 +314,7 @@ abstract
 ```agda
 abstract
   triangle-equality-dist-ℕ :
-    (x y z : ℕ) → (x ≤-ℕ y) → (y ≤-ℕ z) →
-    (dist-ℕ x y) +ℕ (dist-ℕ y z) ＝ dist-ℕ x z
+    (x y z : ℕ) → x ≤-ℕ y → y ≤-ℕ z → dist-ℕ x y +ℕ dist-ℕ y z ＝ dist-ℕ x z
   triangle-equality-dist-ℕ zero-ℕ zero-ℕ zero-ℕ H1 H2 = refl
   triangle-equality-dist-ℕ zero-ℕ zero-ℕ (succ-ℕ z) star star =
     ap succ-ℕ (left-unit-law-add-ℕ z)
@@ -249,9 +327,9 @@ abstract
 cases-dist-ℕ :
   (x y z : ℕ) → UU lzero
 cases-dist-ℕ x y z =
-  ( (dist-ℕ x y) +ℕ (dist-ℕ y z) ＝ dist-ℕ x z) +
-  ( ( (dist-ℕ y z) +ℕ (dist-ℕ x z) ＝ dist-ℕ x y) +
-    ( (dist-ℕ x z) +ℕ (dist-ℕ x y) ＝ dist-ℕ y z))
+  ( dist-ℕ x y +ℕ dist-ℕ y z ＝ dist-ℕ x z) +
+  ( ( dist-ℕ y z +ℕ dist-ℕ x z ＝ dist-ℕ x y) +
+    ( dist-ℕ x z +ℕ dist-ℕ x y ＝ dist-ℕ y z))
 
 abstract
   is-total-dist-ℕ :
@@ -263,32 +341,32 @@ abstract
     inr
       ( inl
         ( ( commutative-add-ℕ (dist-ℕ y z) (dist-ℕ x z)) ∙
-          ( ( ap ((dist-ℕ x z) +ℕ_) (commutative-dist-ℕ y z)) ∙
+          ( ( ap ((dist-ℕ x z) +ℕ_) (symmetric-dist-ℕ y z)) ∙
             ( triangle-equality-dist-ℕ x z y H1 H2))))
   is-total-dist-ℕ x y z | inr (inl (inl (pair H1 H2))) =
     inr
       ( inl
-        ( ( ap ((dist-ℕ y z) +ℕ_) (commutative-dist-ℕ x z)) ∙
+        ( ( ap ((dist-ℕ y z) +ℕ_) (symmetric-dist-ℕ x z)) ∙
           ( ( triangle-equality-dist-ℕ y z x H1 H2) ∙
-            ( commutative-dist-ℕ y x))))
+            ( symmetric-dist-ℕ y x))))
   is-total-dist-ℕ x y z | inr (inl (inr (pair H1 H2))) =
     inr
       ( inr
-        ( ( ap ((dist-ℕ x z) +ℕ_) (commutative-dist-ℕ x y)) ∙
+        ( ( ap ((dist-ℕ x z) +ℕ_) (symmetric-dist-ℕ x y)) ∙
           ( ( commutative-add-ℕ (dist-ℕ x z) (dist-ℕ y x)) ∙
             ( triangle-equality-dist-ℕ y x z H1 H2))))
   is-total-dist-ℕ x y z | inr (inr (inl (pair H1 H2))) =
     inr
       ( inr
-        ( ( ap (_+ℕ (dist-ℕ x y)) (commutative-dist-ℕ x z)) ∙
+        ( ( ap (_+ℕ (dist-ℕ x y)) (symmetric-dist-ℕ x z)) ∙
           ( ( triangle-equality-dist-ℕ z x y H1 H2) ∙
-            ( commutative-dist-ℕ z y))))
+            ( symmetric-dist-ℕ z y))))
   is-total-dist-ℕ x y z | inr (inr (inr (pair H1 H2))) =
     inl
-      ( ( ap-add-ℕ (commutative-dist-ℕ x y) (commutative-dist-ℕ y z)) ∙
+      ( ( ap-add-ℕ (symmetric-dist-ℕ x y) (symmetric-dist-ℕ y z)) ∙
         ( ( commutative-add-ℕ (dist-ℕ y x) (dist-ℕ z y)) ∙
           ( ( triangle-equality-dist-ℕ z y x H1 H2) ∙
-            ( commutative-dist-ℕ z x))))
+            ( symmetric-dist-ℕ z x))))
 ```
 
 ### If `x ≤ y` then the distance between `x` and `y` is less than or equal to `y`
@@ -312,7 +390,7 @@ abstract
   strict-upper-bound-dist-ℕ (succ-ℕ b) zero-ℕ y H K = K
   strict-upper-bound-dist-ℕ (succ-ℕ b) (succ-ℕ x) zero-ℕ H K = H
   strict-upper-bound-dist-ℕ (succ-ℕ b) (succ-ℕ x) (succ-ℕ y) H K =
-    preserves-le-succ-ℕ (dist-ℕ x y) b (strict-upper-bound-dist-ℕ b x y H K)
+    preserves-strict-order-succ-ℕ (dist-ℕ x y) b (strict-upper-bound-dist-ℕ b x y H K)
 ```
 
 ### If `x < y` then `dist-ℕ x (succ-ℕ y) = succ-ℕ (dist-ℕ x y)`
@@ -358,19 +436,19 @@ abstract
 ```agda
 abstract
   left-distributive-mul-dist-ℕ :
-    (m n k : ℕ) → k *ℕ (dist-ℕ m n) ＝ dist-ℕ (k *ℕ m) (k *ℕ n)
+    (m n k : ℕ) → k *ℕ dist-ℕ m n ＝ dist-ℕ (k *ℕ m) (k *ℕ n)
   left-distributive-mul-dist-ℕ zero-ℕ zero-ℕ zero-ℕ = refl
   left-distributive-mul-dist-ℕ zero-ℕ zero-ℕ (succ-ℕ k) =
     left-distributive-mul-dist-ℕ zero-ℕ zero-ℕ k
   left-distributive-mul-dist-ℕ zero-ℕ (succ-ℕ n) zero-ℕ = refl
   left-distributive-mul-dist-ℕ zero-ℕ (succ-ℕ n) (succ-ℕ k) =
     ap
-      ( dist-ℕ' ((succ-ℕ k) *ℕ (succ-ℕ n)))
+      ( dist-ℕ' (succ-ℕ k *ℕ succ-ℕ n))
       ( inv (right-zero-law-mul-ℕ (succ-ℕ k)))
   left-distributive-mul-dist-ℕ (succ-ℕ m) zero-ℕ zero-ℕ = refl
   left-distributive-mul-dist-ℕ (succ-ℕ m) zero-ℕ (succ-ℕ k) =
     ap
-      ( dist-ℕ ((succ-ℕ k) *ℕ (succ-ℕ m)))
+      ( dist-ℕ (succ-ℕ k *ℕ succ-ℕ m))
       ( inv (right-zero-law-mul-ℕ (succ-ℕ k)))
   left-distributive-mul-dist-ℕ (succ-ℕ m) (succ-ℕ n) zero-ℕ = refl
   left-distributive-mul-dist-ℕ (succ-ℕ m) (succ-ℕ n) (succ-ℕ k) =
@@ -378,14 +456,14 @@ abstract
       ( ( ap-dist-ℕ
           ( right-successor-law-mul-ℕ (succ-ℕ k) m)
           ( right-successor-law-mul-ℕ (succ-ℕ k) n)) ∙
-        ( ( translation-invariant-dist-ℕ
-            ( succ-ℕ k)
-            ( (succ-ℕ k) *ℕ m)
-            ( (succ-ℕ k) *ℕ n)) ∙
-          ( inv (left-distributive-mul-dist-ℕ m n (succ-ℕ k)))))
+        ( translation-invariant-dist-ℕ'
+          ( succ-ℕ k)
+          ( k *ℕ m +ℕ m)
+          ( k *ℕ n +ℕ n)) ∙
+        ( inv (left-distributive-mul-dist-ℕ m n (succ-ℕ k))))
 
   left-distributive-mul-dist-ℕ' :
-    (m n k : ℕ) → dist-ℕ (k *ℕ m) (k *ℕ n) ＝ k *ℕ (dist-ℕ m n)
+    (m n k : ℕ) → dist-ℕ (k *ℕ m) (k *ℕ n) ＝ k *ℕ dist-ℕ m n
   left-distributive-mul-dist-ℕ' m n k =
     inv (left-distributive-mul-dist-ℕ m n k)
 
@@ -411,4 +489,156 @@ abstract
   dist-max-min-ℕ zero-ℕ (succ-ℕ y) = refl
   dist-max-min-ℕ (succ-ℕ x) zero-ℕ = refl
   dist-max-min-ℕ (succ-ℕ x) (succ-ℕ y) = dist-max-min-ℕ x y
+```
+
+### Identities for adding a constant to a distance
+
+```agda
+right-add-dist-leq-ℕ :
+  (a b c : ℕ) → a ≤-ℕ b → dist-ℕ a b +ℕ c ＝ dist-ℕ a (b +ℕ c)
+right-add-dist-leq-ℕ a b c H =
+  left-transpose-dist-add-leq-ℕ a b c
+    ( dist-ℕ a (b +ℕ c))
+    ( H)
+    ( inv
+      ( right-transpose-dist-add-leq-ℕ
+        ( a)
+        ( b +ℕ c)
+        ( a)
+        ( b +ℕ c)
+        ( transitive-leq-ℕ a b (b +ℕ c) (leq-add-ℕ b c) H)
+        ( commutative-add-ℕ a (b +ℕ c))))
+
+right-add-dist-op-leq-ℕ :
+  (a b c : ℕ) → b ≤-ℕ a → dist-ℕ a b +ℕ c ＝ dist-ℕ (a +ℕ c) b
+right-add-dist-op-leq-ℕ a b c H =
+  left-transpose-dist-add-op-leq-ℕ a b c (dist-ℕ (a +ℕ c) b) H
+    ( inv
+      ( right-transpose-dist-add-op-leq-ℕ
+        ( a +ℕ c)
+        ( b)
+        ( b)
+        ( a +ℕ c)
+        ( transitive-leq-ℕ b a (a +ℕ c) (leq-add-ℕ a c) H)
+        ( commutative-add-ℕ b (a +ℕ c))))
+
+right-add-dist-ℕ :
+  (a b c : ℕ) → dist-ℕ a b +ℕ c ＝ max-ℕ (dist-ℕ (a +ℕ c) b) (dist-ℕ a (b +ℕ c))
+right-add-dist-ℕ a b c with linear-leq-ℕ a b
+... | inl H =
+  right-add-dist-leq-ℕ a b c H ∙
+  inv
+    ( leq-right-max-ℕ _ _
+      ( concatenate-leq-eq-ℕ 
+        ( dist-ℕ (add-ℕ a c) b)
+        ( triangle-inequality-dist-ℕ (a +ℕ c) b (b +ℕ c))
+        ( ( ap-add-ℕ
+            ( translation-invariant-dist-ℕ' c a b)
+            ( dist-add-ℕ' b c)) ∙
+          ( right-add-dist-leq-ℕ a b c H))))
+... | inr H =
+  right-add-dist-op-leq-ℕ a b c H ∙
+  inv
+    ( leq-left-max-ℕ _ _
+      ( concatenate-leq-eq-ℕ 
+        ( dist-ℕ a (add-ℕ b c))
+        ( triangle-inequality-dist-ℕ a (b +ℕ c) b)
+        ( ( ap (dist-ℕ a b +ℕ_) (dist-add-ℕ b c)) ∙
+          ( right-add-dist-op-leq-ℕ a b c H))))
+
+left-add-dist-ℕ :
+  (a b c : ℕ) → a +ℕ dist-ℕ b c ＝ max-ℕ (dist-ℕ (a +ℕ b) c) (dist-ℕ b (a +ℕ c))
+left-add-dist-ℕ a b c =
+  commutative-add-ℕ a (dist-ℕ b c) ∙
+  right-add-dist-ℕ b c a ∙
+  ap-binary
+    ( max-ℕ)
+    ( ap (λ t → dist-ℕ t c) (commutative-add-ℕ b a))
+    ( ap (dist-ℕ b) (commutative-add-ℕ c a))
+```
+
+### Identities for distances to distances
+
+```agda
+right-dist-dist-leq-ℕ :
+  (a b c : ℕ) → a ≤-ℕ b → dist-ℕ (dist-ℕ a b) c ＝ dist-ℕ (a +ℕ c) b
+right-dist-dist-leq-ℕ a b c H =
+  symmetric-dist-ℕ (dist-ℕ a b) c ∙
+  inv (translation-invariant-dist-ℕ a c (dist-ℕ a b)) ∙
+  ap (dist-ℕ (a +ℕ c)) (is-difference-dist-ℕ a b H)
+
+right-dist-dist-op-leq-ℕ :
+  (a b c : ℕ) →
+  b ≤-ℕ a →
+  dist-ℕ (dist-ℕ a b) c ＝ dist-ℕ a (b +ℕ c)
+right-dist-dist-op-leq-ℕ a b c H =
+  ap (dist-ℕ' c) (symmetric-dist-ℕ a b) ∙
+  right-dist-dist-leq-ℕ b a c H ∙
+  symmetric-dist-ℕ (b +ℕ c) a
+
+right-dist-dist-ℕ :
+  (a b c : ℕ) →
+  dist-ℕ (dist-ℕ a b) c ＝
+  min-ℕ (dist-ℕ (a +ℕ c) b) (dist-ℕ a (b +ℕ c))
+right-dist-dist-ℕ a b c with linear-leq-ℕ a b
+... | inl H =
+  right-dist-dist-leq-ℕ a b c H ∙
+  inv
+    ( leq-left-min-ℕ _ _
+      ( concatenate-leq-eq-ℕ 
+        ( dist-ℕ (a +ℕ c) b)
+        ( triangle-inequality-dist-ℕ (a +ℕ c) b (b +ℕ c))
+        ( ( ap-add-ℕ
+            ( translation-invariant-dist-ℕ' c a b)
+            ( dist-add-ℕ' b c)) ∙
+          ( right-add-dist-leq-ℕ a b c H))))
+... | inr H =
+  right-dist-dist-op-leq-ℕ a b c H ∙
+  inv
+    ( leq-right-min-ℕ _ _
+      ( concatenate-leq-eq-ℕ 
+        ( dist-ℕ a (b +ℕ c))
+        ( triangle-inequality-dist-ℕ a (b +ℕ c) b)
+        ( ( ap (dist-ℕ a b +ℕ_) (dist-add-ℕ b c)) ∙
+          ( right-add-dist-op-leq-ℕ a b c H))))
+
+left-dist-dist-ℕ :
+  (a b c : ℕ) →
+  dist-ℕ a (dist-ℕ b c) ＝
+  min-ℕ (dist-ℕ (a +ℕ b) c) (dist-ℕ b (a +ℕ c))
+left-dist-dist-ℕ a b c =
+  symmetric-dist-ℕ a (dist-ℕ b c) ∙
+  right-dist-dist-ℕ b c a ∙
+  ap-binary
+    ( min-ℕ)
+    ( ap (λ t → dist-ℕ t c) (commutative-add-ℕ b a))
+    ( ap (dist-ℕ b) (commutative-add-ℕ c a))
+```
+
+### The cross-distance identities
+
+```agda
+cross-distance-identity-dist-add-ℕ :
+  (a b c d : ℕ) → 
+  dist-ℕ a b +ℕ dist-ℕ c d ＝ 
+  max-ℕ (dist-ℕ (a +ℕ c) (b +ℕ d)) (dist-ℕ (a +ℕ d) (b +ℕ c))
+cross-distance-identity-dist-add-ℕ a b zero-ℕ d =
+  right-add-dist-ℕ a b d ∙
+  commutative-max-ℕ (dist-ℕ (a +ℕ d) b) (dist-ℕ a (b +ℕ d))
+cross-distance-identity-dist-add-ℕ a b (succ-ℕ c) zero-ℕ =
+  right-add-dist-ℕ a b (succ-ℕ c)
+cross-distance-identity-dist-add-ℕ a b (succ-ℕ c) (succ-ℕ d) =
+  cross-distance-identity-dist-add-ℕ a b c d
+
+cross-distance-identity-dist-dist-ℕ :
+  (a b c d : ℕ) →
+  dist-ℕ (dist-ℕ a b) (dist-ℕ c d) ＝
+  min-ℕ (dist-ℕ (a +ℕ c) (b +ℕ d)) (dist-ℕ (a +ℕ d) (b +ℕ c))
+cross-distance-identity-dist-dist-ℕ a b zero-ℕ d =
+  right-dist-dist-ℕ a b d ∙
+  commutative-min-ℕ (dist-ℕ (a +ℕ d) b) (dist-ℕ a (b +ℕ d))
+cross-distance-identity-dist-dist-ℕ a b (succ-ℕ c) zero-ℕ =
+  right-dist-dist-ℕ a b (succ-ℕ c)
+cross-distance-identity-dist-dist-ℕ a b (succ-ℕ c) (succ-ℕ d) =
+  cross-distance-identity-dist-dist-ℕ a b c d
 ```

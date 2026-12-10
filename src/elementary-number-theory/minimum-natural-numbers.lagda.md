@@ -17,7 +17,9 @@ open import foundation.action-on-identifications-functions
 open import foundation.coproduct-types
 open import foundation.dependent-pair-types
 open import foundation.identity-types
+open import foundation.transport-along-identifications
 open import foundation.unit-type
+open import foundation.universe-levels
 
 open import order-theory.greatest-lower-bounds-posets
 
@@ -176,4 +178,14 @@ abstract
     ( commutative-add-ℕ (min-ℕ x y) z) ∙
     ( ( left-distributive-add-min-ℕ z x y) ∙
       ( ap-min-ℕ (commutative-add-ℕ z x) (commutative-add-ℕ z y)))
+```
+
+### Every predicate is closed under binary min
+
+```agda
+is-closed-under-min :
+  {l : Level} (P : ℕ → UU l) {x y : ℕ} → P x → P y → P (min-ℕ x y)
+is-closed-under-min P {x} {y} p q with linear-leq-ℕ x y
+... | inl H = tr P (inv (leq-left-min-ℕ x y H)) p
+... | inr H = tr P (inv (leq-right-min-ℕ x y H)) q
 ```

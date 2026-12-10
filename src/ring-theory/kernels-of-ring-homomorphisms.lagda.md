@@ -66,6 +66,13 @@ module _
   is-closed-under-negatives-kernel-hom-Ring =
     is-closed-under-negatives-Subgroup-Ab (ab-Ring R) subgroup-kernel-hom-Ring
 
+  is-additive-submonoid-kernel-hom-Ring :
+    is-additive-submonoid-subset-Ring R subset-kernel-hom-Ring
+  pr1 is-additive-submonoid-kernel-hom-Ring =
+    contains-zero-kernel-hom-Ring
+  pr2 is-additive-submonoid-kernel-hom-Ring = 
+    is-closed-under-addition-kernel-hom-Ring
+
   is-additive-subgroup-kernel-hom-Ring :
     is-additive-subgroup-subset-Ring R subset-kernel-hom-Ring
   pr1 is-additive-subgroup-kernel-hom-Ring =
@@ -77,25 +84,31 @@ module _
 
   is-closed-under-left-multiplication-kernel-hom-Ring :
     is-closed-under-left-multiplication-subset-Ring R subset-kernel-hom-Ring
-  is-closed-under-left-multiplication-kernel-hom-Ring x y H =
+  is-closed-under-left-multiplication-kernel-hom-Ring H =
     ( inv (right-zero-law-mul-Ring S _)) ∙
     ( ap (mul-Ring S _) H) ∙
     ( inv (preserves-mul-hom-Ring R S f))
 
   is-closed-under-right-multiplication-kernel-hom-Ring :
     is-closed-under-right-multiplication-subset-Ring R subset-kernel-hom-Ring
-  is-closed-under-right-multiplication-kernel-hom-Ring x y H =
+  is-closed-under-right-multiplication-kernel-hom-Ring H =
     ( inv (left-zero-law-mul-Ring S _)) ∙
     ( ap (mul-Ring' S _) H) ∙
     ( inv (preserves-mul-hom-Ring R S f))
 
-  kernel-hom-Ring : ideal-Ring l2 R
+  is-closed-under-two-sided-multiplication-kernel-hom-Ring :
+    is-closed-under-two-sided-multiplication-subset-Ring R
+      subset-kernel-hom-Ring
+  is-closed-under-two-sided-multiplication-kernel-hom-Ring x =
+    is-closed-under-right-multiplication-kernel-hom-Ring
+      ( is-closed-under-left-multiplication-kernel-hom-Ring x)
+
+  kernel-hom-Ring :
+    ideal-Ring l2 R
   pr1 kernel-hom-Ring =
     subset-kernel-hom-Ring
   pr1 (pr2 kernel-hom-Ring) =
-    is-additive-subgroup-kernel-hom-Ring
-  pr1 (pr2 (pr2 kernel-hom-Ring)) =
-    is-closed-under-left-multiplication-kernel-hom-Ring
-  pr2 (pr2 (pr2 kernel-hom-Ring)) =
-    is-closed-under-right-multiplication-kernel-hom-Ring
+    is-additive-submonoid-kernel-hom-Ring
+  pr2 (pr2 kernel-hom-Ring) =
+    is-closed-under-two-sided-multiplication-kernel-hom-Ring
 ```

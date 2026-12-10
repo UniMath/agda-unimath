@@ -406,8 +406,8 @@ module _
     Cyclic-Ring l ≃ Σ (Ring l) is-surjective-initial-hom-Ring
   classification-Cyclic-Ring =
     equiv-type-subtype
-      ( is-prop-is-cyclic-Ring)
-      ( is-prop-is-surjective-initial-hom-Ring)
+      ( is-cyclic-prop-Ring)
+      ( is-surjective-initial-hom-prop-Ring)
       ( λ R H → is-surjective-initial-hom-Cyclic-Ring (R , H))
       ( is-cyclic-is-surjective-initial-hom-Ring)
 ```

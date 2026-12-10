@@ -129,7 +129,7 @@ module _
             subset-Subgroup G H)
           by
           inv-iff
-            ( is-least-subtype-containing-element-Set
+            ( is-least-subtype-containing-element-standard-singleton-subtype-Set
               ( set-Group G)
               ( x)
               ( subset-Subgroup G H))

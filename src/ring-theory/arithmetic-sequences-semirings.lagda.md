@@ -153,7 +153,7 @@ module _
     equational-reasoning
       add-Semiring R a (multiple-Semiring R (succ-ℕ n) d)
       ＝ add-Semiring R a (add-Semiring R (multiple-Semiring R n d) d)
-        by ap-add-Semiring R refl (multiple-succ-Semiring R n d)
+        by ap-add-Semiring R refl (successor-law-multiple-Semiring R n d)
       ＝ add-Semiring R (add-mul-nat-Semiring n) d
         by inv (associative-add-Semiring R _ _ _)
 
