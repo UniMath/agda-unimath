@@ -118,6 +118,7 @@ open import real-numbers.proper-closed-intervals-real-numbers public
 open import real-numbers.raising-universe-levels-lower-dedekind-real-numbers public
 open import real-numbers.raising-universe-levels-real-numbers public
 open import real-numbers.raising-universe-levels-upper-dedekind-real-numbers public
+open import real-numbers.ramp-function-proper-closed-interval-real-numbers public
 open import real-numbers.rational-approximates-of-real-numbers public
 open import real-numbers.rational-lower-dedekind-real-numbers public
 open import real-numbers.rational-real-numbers public
