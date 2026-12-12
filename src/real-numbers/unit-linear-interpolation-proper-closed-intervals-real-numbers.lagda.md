@@ -239,8 +239,7 @@ module _
 
 ```agda
 module _
-  {l1 l2 : Level}
-  (l : Level)
+  {l1 l2 l : Level}
   (I@(a , b , a<b) : proper-closed-interval-ℝ l1 l2)
   where abstract
 
@@ -267,7 +266,7 @@ module _
   is-lipschitz-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ :
     is-lipschitz-map-Metric-Space
       ( metric-space-ℝ l)
-        ( metric-space-ℝ (l ⊔ l1 ⊔ l2))
+      ( metric-space-ℝ (l ⊔ l1 ⊔ l2))
       ( real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ l I)
   is-lipschitz-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
     =
@@ -291,8 +290,7 @@ module _
 
 ```agda
 module _
-  {l1 l2 : Level}
-  (l : Level)
+  {l1 l2 l : Level}
   (I@(a , b , a<b) : proper-closed-interval-ℝ l1 l2)
   where abstract
 
@@ -308,7 +306,6 @@ module _
       ( metric-space-ℝ (l ⊔ l1 ⊔ l2))
       ( real-map-unit-linear-interpolation-proper-closed-interval-ℝ l I)
       ( is-lipschitz-real-map-unit-linear-interpolation-proper-closed-interval-ℝ
-        ( l)
         ( I))
 
   is-uniformly-continuous-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ :
@@ -323,7 +320,6 @@ module _
       ( metric-space-ℝ (l ⊔ l1 ⊔ l2))
       ( real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ l I)
       ( is-lipschitz-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
-        ( l)
         ( I))
 ```
 
@@ -557,8 +553,7 @@ module _
 
 ```agda
 module _
-  {l1 l2 : Level}
-  (l : Level)
+  {l1 l2 l : Level}
   (I@(a , b , a<b) : proper-closed-interval-ℝ l1 l2)
   where
 
@@ -580,7 +575,6 @@ module _
         ( map-tot-exists
           ( λ k H δ (x , _ , _) (y , _ , _) → H δ x y)
           ( is-lipschitz-real-map-unit-linear-interpolation-proper-closed-interval-ℝ
-            ( l1 ⊔ l2 ⊔ l)
             ( I))) ,
       is-uniformly-continuous-map-is-lipschitz-map-Metric-Space
         ( metric-space-proper-closed-interval-ℝ (l1 ⊔ l2 ⊔ l) I)
@@ -591,7 +585,6 @@ module _
         ( map-tot-exists
           ( λ k H δ (x , _ , _) (y , _ , _) → H δ x y)
           ( is-lipschitz-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
-            ( l1 ⊔ l2 ⊔ l)
             ( I))))
 ```
 

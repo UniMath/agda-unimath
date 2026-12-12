@@ -51,7 +51,7 @@ module _
     preserves-is-totally-bounded-uniform-homeo-Metric-Space
       ( metric-space-unit-interval-ℝ (l1 ⊔ l2 ⊔ l))
       ( metric-space-proper-closed-interval-ℝ (l1 ⊔ l2 ⊔ l) I)
-      ( uniform-homeo-unit-linear-interpolation-proper-closed-interval-ℝ l I)
+      ( uniform-homeo-unit-linear-interpolation-proper-closed-interval-ℝ I)
       ( is-totally-bounded-unit-closed-interval-ℝ (l1 ⊔ l2 ⊔ l))
 ```
 
