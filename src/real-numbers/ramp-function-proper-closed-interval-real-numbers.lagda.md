@@ -45,7 +45,7 @@ function
 ```
 
 where `inv-lerp-[a,b]` is the inverse
-[uniit linear interpolation](real-numbers.unit-linear-interpolation-proper-closed-intervals-real-numbers.md)
+[unit linear interpolation](real-numbers.unit-linear-interpolation-proper-closed-intervals-real-numbers.md)
 on `[a,b]`:
 
 ```text
@@ -56,7 +56,7 @@ The ramp function over an interval is
 [Lipschitz](metric-spaces.lipschitz-maps-metric-spaces.md) and for any `x ∈ ℝ`,
 
 - if `x ≤ a` then `ramp-[a,b] x ＝ 0`;
-- if `b ≤ x` then `ramp-[a,b] x ＝ 1`;
+- if `b ≤ x` then `ramp-[a,b] x ＝ 1`.
 
 ## Definition
 
