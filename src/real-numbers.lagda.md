@@ -118,6 +118,7 @@ open import real-numbers.proper-closed-intervals-real-numbers public
 open import real-numbers.raising-universe-levels-lower-dedekind-real-numbers public
 open import real-numbers.raising-universe-levels-real-numbers public
 open import real-numbers.raising-universe-levels-upper-dedekind-real-numbers public
+open import real-numbers.ramp-function-proper-closed-interval-real-numbers public
 open import real-numbers.rational-approximates-of-real-numbers public
 open import real-numbers.rational-lower-dedekind-real-numbers public
 open import real-numbers.rational-real-numbers public
@@ -147,12 +148,13 @@ open import real-numbers.subsets-real-numbers public
 open import real-numbers.sums-of-finite-sequences-of-nonnegative-real-numbers public
 open import real-numbers.sums-of-finite-sequences-of-real-numbers public
 open import real-numbers.suprema-families-real-numbers public
+open import real-numbers.totally-bounded-proper-closed-intervals-real-numbers public
 open import real-numbers.totally-bounded-subsets-real-numbers public
 open import real-numbers.transposition-addition-subtraction-cuts-dedekind-real-numbers public
-open import real-numbers.uniform-homeomorphism-unit-interval-proper-closed-interval-real-numbers public
 open import real-numbers.uniformly-continuous-endomaps-real-numbers public
 open import real-numbers.uniformly-continuous-real-maps-proper-closed-intervals-real-numbers public
 open import real-numbers.unit-closed-interval-real-numbers public
+open import real-numbers.unit-linear-interpolation-proper-closed-intervals-real-numbers public
 open import real-numbers.upper-dedekind-real-numbers public
 open import real-numbers.zero-nonnegative-real-numbers public
 open import real-numbers.zero-real-numbers public
