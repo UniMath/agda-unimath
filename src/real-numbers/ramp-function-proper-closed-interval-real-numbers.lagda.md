@@ -33,7 +33,7 @@ open import real-numbers.unit-linear-interpolation-proper-closed-intervals-real-
 ## Idea
 
 The
-{{#concept "ramp function" Disambiguation="over a proper closed interval of real numbers" Agda=ramp-proper-closed-inrerval-ℝ}}
+{{#concept "ramp function" Disambiguation="over a proper closed interval of real numbers" Agda=ramp-proper-closed-interval-ℝ}}
 over a
 [proper closed interval](real-numbers.proper-closed-intervals-real-numbers.md)
 of [real numbers](real-numbers.dedekind-real-numbers.md) `[a, b]` is the
