@@ -223,6 +223,40 @@ module _
     map-inv-equiv (extensionality-standard-sequential-limit s t)
 ```
 
+### The action on identifications of the projections out of the standard sequential limit
+
+The `n`-th component of the identification obtained from an element of
+`Eq-standard-sequential-limit s t` is the `n`-th component of its homotopy.
+
+```agda
+module _
+  {l : Level} (A : inverse-sequential-diagram l)
+  where
+
+  compute-ap-sequence-eq-standard-sequential-limit :
+    {s t : standard-sequential-limit A} (p : s ＝ t) (n : ℕ) →
+    ap (λ u → sequence-standard-sequential-limit A u n) p ＝
+    pr1 (Eq-eq-standard-sequential-limit A s t p) n
+  compute-ap-sequence-eq-standard-sequential-limit refl n = refl
+
+  compute-ap-sequence-eq-Eq-standard-sequential-limit :
+    (s t : standard-sequential-limit A)
+    (E : Eq-standard-sequential-limit A s t) (n : ℕ) →
+    ap
+      ( λ u → sequence-standard-sequential-limit A u n)
+      ( eq-Eq-standard-sequential-limit A s t E) ＝
+    pr1 E n
+  compute-ap-sequence-eq-Eq-standard-sequential-limit s t E n =
+    ( compute-ap-sequence-eq-standard-sequential-limit
+      ( eq-Eq-standard-sequential-limit A s t E)
+      ( n)) ∙
+    ( ap
+      ( λ F → pr1 F n)
+      ( is-section-map-inv-equiv
+        ( extensionality-standard-sequential-limit A s t)
+        ( E)))
+```
+
 ### The standard sequential limit satisfies the universal property of a sequential limit
 
 ```agda
