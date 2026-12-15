@@ -361,8 +361,29 @@ In this section it is shown, assuming the univalence axiom, that the type of
 splittings of a pre-idempotent map is a retract of the type of extensions to
 quasi-idempotence.
 
-> This section remains to be formalized.
-> [#1103](https://github.com/UniMath/agda-unimath/issues/1103)
+The maps `split` and `uli`.
+
+```agda
+open import foundation.splittings-of-quasicoherently-idempotent-maps using
+  ( retracts-quasicoherently-idempotent-map -- "split"
+  ; quasicoherently-idempotent-map-retracts -- "uli"
+  )
+```
+
+**Theorem 6.2.** `split` and `uli` exhibit $\operatorname{Retr}(X)$ as a retract
+of $\operatorname{QIdem}(X)$.
+
+The formalization does not follow the computation in the article. Instead, it
+uses that the homotopy `h ∘ g ~ id` in Lemma 6.3 may be chosen freely, so that
+the coherence of Lemma 6.3 holds by construction.
+
+```agda
+open import foundation.splittings-of-quasicoherently-idempotent-maps using
+  ( is-retraction-retracts-quasicoherently-idempotent-map
+  ; retract-quasicoherently-idempotent-map-retracts
+  ; retract-quasicoherently-idempotent-map-split-idempotent-map
+  )
+```
 
 **Lemma 6.3.** Characterization of the identity types of retract formation.
 
@@ -373,12 +394,51 @@ open import foundation.retracts-of-types using
   )
 ```
 
+**Corollary 6.4.** For any $f : X → X$, the type $\operatorname{Split}(X, f)$ is
+a retract of $\operatorname{QIdem}(X, f)$.
+
+The proof checks the coherence for the splitting homotopy of Lemma 6.3 by a
+naturality calculation analogous to (6.1) and (6.2), using the computation from
+the proof of Theorem 7.1.
+
+```agda
+open import foundation.splittings-of-quasicoherently-idempotent-maps using
+  ( is-retraction-is-split-idempotent-is-quasicoherently-idempotent
+  ; retract-is-quasicoherently-idempotent-is-split-idempotent
+  )
+```
+
+**Corollary 6.5.** For any $(f, I)$, the type $\operatorname{Split}(X, f, I)$ is
+a retract of $\operatorname{QIdem}(X, f, I)$.
+
+The formalization derives this from Corollary 6.4 and Theorem 7.1 by a general
+fact about retracts over a base. Its retraction sends $J$ to the splitting of
+$(f, I, J)$ together with the homotopy of Theorem 7.1 corrected by a loop; it is
+not shown that this loop is trivial.
+
+```agda
+open import foundation.splittings-of-quasicoherently-idempotent-maps using
+  ( retract-fiber-retraction-over-map
+  ; retract-quasicoherence-is-idempotent-split-idempotence-over-is-idempotent
+  )
+```
+
 ## 7 Splitting is not an equivalence
 
 In this section, it is argued that there may be more quasi-idempotence witnesses
 than splittings of a map.
 
-> This section remains to be formalized.
+**Theorem 7.1.** Assuming function extensionality, given a quasi-idempotent
+$(f, I, J)$, the witness of pre-idempotence induced from splitting it as in
+Theorem 5.3 is equal to $I$.
+
+```agda
+open import foundation.splittings-of-quasicoherently-idempotent-maps using
+  ( compute-is-idempotent-is-split-idempotent-is-quasicoherently-idempotent
+  )
+```
+
+> The remainder of this section remains to be formalized.
 > [#1103](https://github.com/UniMath/agda-unimath/issues/1103)
 
 ## 8 The double classifying space of 2

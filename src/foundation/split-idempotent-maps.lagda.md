@@ -1037,6 +1037,27 @@ Now it only remains to put it all together.
           htpy-coherence-compute-retraction-splitting-type-is-quasicoherently-idempotent
             ( x))
 
+    compute-ap-inclusion-compute-retraction-splitting-type-is-quasicoherently-idempotent :
+      (x : splitting-type-is-quasicoherently-idempotent) →
+      ap
+        ( inclusion-splitting-type-is-quasicoherently-idempotent)
+        ( compute-retraction-splitting-type-is-quasicoherently-idempotent x) ＝
+      htpy-sequence-compute-retraction-splitting-type-is-quasicoherently-idempotent
+        ( x)
+        ( 0)
+    compute-ap-inclusion-compute-retraction-splitting-type-is-quasicoherently-idempotent
+      x =
+      compute-ap-sequence-eq-Eq-standard-sequential-limit
+        ( inverse-sequential-diagram-splitting-type-is-quasicoherently-idempotent)
+        ( map-retraction-splitting-type-is-quasicoherently-idempotent
+          ( inclusion-splitting-type-is-quasicoherently-idempotent x))
+        ( shift-retraction-splitting-type-is-quasicoherently-idempotent x)
+        ( htpy-sequence-compute-retraction-splitting-type-is-quasicoherently-idempotent
+            ( x) ,
+          htpy-coherence-compute-retraction-splitting-type-is-quasicoherently-idempotent
+            ( x))
+        ( 0)
+
   is-retraction-map-retraction-splitting-type-is-quasicoherently-idempotent :
     is-retraction
       ( inclusion-splitting-type-is-quasicoherently-idempotent)
@@ -1044,6 +1065,39 @@ Now it only remains to put it all together.
   is-retraction-map-retraction-splitting-type-is-quasicoherently-idempotent =
     compute-retraction-splitting-type-is-quasicoherently-idempotent ∙h
     compute-shift-retraction-splitting-type-is-quasicoherently-idempotent
+
+  compute-ap-inclusion-is-retraction-map-retraction-splitting-type-is-quasicoherently-idempotent :
+    (x : splitting-type-is-quasicoherently-idempotent) →
+    ap
+      ( inclusion-splitting-type-is-quasicoherently-idempotent)
+      ( is-retraction-map-retraction-splitting-type-is-quasicoherently-idempotent
+        ( x)) ＝
+    ( htpy-sequence-compute-retraction-splitting-type-is-quasicoherently-idempotent
+      ( x)
+      ( 0)) ∙
+    ( htpy-sequence-shift-retraction-splitting-type-is-quasicoherently-idempotent
+      ( x)
+      ( 0))
+  compute-ap-inclusion-is-retraction-map-retraction-splitting-type-is-quasicoherently-idempotent
+    x =
+    ( ap-concat
+      ( inclusion-splitting-type-is-quasicoherently-idempotent)
+      ( compute-retraction-splitting-type-is-quasicoherently-idempotent x)
+      ( compute-shift-retraction-splitting-type-is-quasicoherently-idempotent
+        ( x))) ∙
+    ( ap-binary
+      ( _∙_)
+      ( compute-ap-inclusion-compute-retraction-splitting-type-is-quasicoherently-idempotent
+        ( x))
+      ( compute-ap-sequence-eq-Eq-standard-sequential-limit
+        ( inverse-sequential-diagram-splitting-type-is-quasicoherently-idempotent)
+        ( shift-retraction-splitting-type-is-quasicoherently-idempotent x)
+        ( x)
+        ( htpy-sequence-shift-retraction-splitting-type-is-quasicoherently-idempotent
+            ( x) ,
+          htpy-coherence-shift-retraction-splitting-type-is-quasicoherently-idempotent
+            ( x))
+        ( 0)))
 
   retraction-splitting-type-is-quasicoherently-idempotent :
     retraction (inclusion-splitting-type-is-quasicoherently-idempotent)

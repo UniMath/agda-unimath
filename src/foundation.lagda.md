@@ -468,6 +468,7 @@ open import foundation.spans-families-of-types public
 open import foundation.spans-of-spans public
 open import foundation.split-idempotent-maps public
 open import foundation.split-surjective-maps public
+open import foundation.splittings-of-quasicoherently-idempotent-maps public
 open import foundation.standard-apartness-relations public
 open import foundation.standard-pullbacks public
 open import foundation.standard-ternary-pullbacks public
