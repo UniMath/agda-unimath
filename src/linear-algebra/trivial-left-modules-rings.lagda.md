@@ -26,11 +26,14 @@ open import ring-theory.rings
 
 ## Idea
 
-The
-{{#concept "trivial module" Disambiguation="over a ring" Agda=trivial-left-module-Ring}}
-over a [ring](ring-theory.rings.md) `R` is the
-[left module](linear-algebra.left-modules-rings.md) over `R` consisting of
-exactly one element, `0`.
+A [left module](linear-algebra.left-modules-rings.md) over a
+[ring](ring-theory.rings.md) `R` is said to be
+{{#concept "trivial" Disambiguation="left module over a ring" Agda=is-trivial-left-module-Ring}}
+if its underlying type is [contractible](foundation-core.contractible-types.md),
+i.e., if it consists of exactly one element, `0`. The
+{{#concept "trivial left module" Disambiguation="over a ring" Agda=trivial-left-module-Ring}}
+over `R` is the left module whose underlying type is the
+[unit type](foundation.unit-type.md).
 
 ## Definition
 
