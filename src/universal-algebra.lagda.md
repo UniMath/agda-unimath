@@ -23,5 +23,6 @@ open import universal-algebra.quotient-algebras public
 open import universal-algebra.reflecting-homomorphisms-equivalence-relations public
 open import universal-algebra.signatures public
 open import universal-algebra.terms-over-signatures public
+open import universal-algebra.universal-property-free-algebras public
 open import universal-algebra.universal-property-quotient-algebras public
 ```
