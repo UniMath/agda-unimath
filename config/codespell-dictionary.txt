@@ -18,6 +18,7 @@ automorhpsim->automorphism
 automorhpsims->automorphisms
 automorphsim->automorphism
 automorphsims->automorphisms
+bionmial->binomial
 cagegory->category
 characteriation->characterization
 characteriing->characterizing
