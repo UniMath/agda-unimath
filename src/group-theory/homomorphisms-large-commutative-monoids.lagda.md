@@ -21,7 +21,7 @@ open import group-theory.large-commutative-monoids
 A
 {{#concept "homomorphism" Disambiguation="of large commutative monoids" Agda=hom-Large-Commutative-Monoid}}
 from a [large commutative monoid](group-theory.large-commutative-monoids.md) `M`
-to a large monoid `N` is a
+to a large commutative monoid `N` is a
 [homomorphism](group-theory.homomorphisms-large-semigroups.md) of their
 underlying [large semigroups](group-theory.large-semigroups.md) that preserves
 the unit.
