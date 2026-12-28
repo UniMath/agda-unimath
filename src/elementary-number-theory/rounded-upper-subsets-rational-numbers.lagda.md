@@ -30,11 +30,11 @@ open import order-theory.upper-types-preorders
 
 ## Idea
 
-An [upper subset](order-theory.upper-types-preorders.md) `L` of
+An [upper subset](order-theory.upper-types-preorders.md) `U` of
 [rational numbers](elementary-number-theory.rational-numbers.md) is
-{{#concept "rounded" Disambiguation"upper subset of rational numbers"}} if for
-any `q ∈ U`, there [exists](foundation.existential-quantification.md) `(r : ℚ)`
-such that `r < q` and `r ∈ U`.
+{{#concept "rounded" Disambiguation="upper subset of rational numbers" Agda=is-rounded-upper-type-ℚ}}
+if for any `q ∈ U`, there [exists](foundation.existential-quantification.md)
+`(r : ℚ)` such that `r < q` and `r ∈ U`.
 
 ## Definitions
 
