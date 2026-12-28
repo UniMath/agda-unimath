@@ -32,9 +32,9 @@ open import order-theory.preorders
 
 A [lower subset](order-theory.lower-types-preorders.md) `L` of
 [rational numbers](elementary-number-theory.rational-numbers.md) is
-{{#concept "rounded" Disambiguation"lower subset of rational numbers"}} if for
-any `q ∈ L`, there [exists](foundation.existential-quantification.md) `(r : ℚ)`
-such that `q < r` and `r ∈ L`.
+{{#concept "rounded" Disambiguation="lower subset of rational numbers" Agda=is-rounded-lower-type-ℚ}}
+if for any `q ∈ L`, there [exists](foundation.existential-quantification.md)
+`(r : ℚ)` such that `q < r` and `r ∈ L`.
 
 ## Definitions
 
