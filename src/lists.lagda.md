@@ -6,6 +6,7 @@
 module lists where
 
 open import lists.arrays public
+open import lists.binary-relations-tuples public
 open import lists.concatenation-lists public
 open import lists.concatenation-tuples public
 open import lists.dependent-sequences public
