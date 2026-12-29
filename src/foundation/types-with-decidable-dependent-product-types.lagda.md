@@ -28,6 +28,7 @@ open import foundation.propositions
 open import foundation.retracts-of-types
 open import foundation.surjective-maps
 open import foundation.transport-along-identifications
+open import foundation.type-arithmetic-empty-type
 open import foundation.types-with-decidable-dependent-pair-types
 open import foundation.unit-type
 open import foundation.universal-property-dependent-pair-types
@@ -46,8 +47,8 @@ open import univalent-combinatorics.standard-finite-types
 
 A type `X` {{#concept "has decidable Π-types" Agda=has-decidable-Π}} if for
 every [decidable type family](foundation.decidable-type-families.md) `P` on `X`,
-we can compute a section of `P`, `(x : X) → P x`, or determine that no such
-section exists. In other words, we have a witness of type
+we can either compute a section of `P`, `(x : X) → P x`, or determine that no
+such section exists. In other words, we have a witness of type
 
 ```text
   (P : decidable-family X) → is-decidable (Π x. P x).
@@ -73,20 +74,6 @@ has-decidable-Π X =
   {l2 : Level} → has-decidable-Π-Level l2 X
 ```
 
-### The type of types with decidable Π-types
-
-```agda
-record Type-With-Decidable-Π (l : Level) : UUω
-  where
-  field
-    type-Type-With-Decidable-Π : UU l
-
-    has-decidable-Π-type-Type-With-Decidable-Π :
-      has-decidable-Π type-Type-With-Decidable-Π
-
-open Type-With-Decidable-Π public
-```
-
 ## Properties
 
 ### Types with decidable Π-types are De Morgan
@@ -107,13 +94,11 @@ has-decidable-Π-double-negation-dense-map :
 has-decidable-Π-double-negation-dense-map h f P =
   map-coproduct
     ( λ p x →
-      rec-coproduct
-        ( id)
+      map-right-unit-law-coproduct-is-empty
         ( λ np →
-          ex-falso
-            ( is-double-negation-dense-map-double-negation-dense-map h x
-              ( λ yp →
-                np (tr (family-decidable-family P) (pr2 yp) (p (pr1 yp))))))
+          is-double-negation-dense-map-double-negation-dense-map h x
+            ( λ yp →
+              np (tr (family-decidable-family P) (pr2 yp) (p (pr1 yp)))))
         ( is-decidable-decidable-family P x))
     ( λ nph p → nph (p ∘ map-double-negation-dense-map h))
     ( f (base-change-decidable-family P (map-double-negation-dense-map h)))
@@ -325,9 +310,8 @@ has-decidable-Π-has-decidable-Σ f P =
     ( λ nxnp →
       inl
         ( λ x →
-          rec-coproduct
-            ( id)
-            ( λ np → ex-falso (nxnp (x , np)))
+          map-right-unit-law-coproduct-is-empty
+            ( λ np → nxnp (x , np))
             ( is-decidable-decidable-family P x)))
     ( f (neg-decidable-family P))
 ```
