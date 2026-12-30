@@ -1,0 +1,47 @@
+agda: &agda
+  - src/**
+  - '*.agda-lib'
+  - Makefile
+  - .github/actions/setup-agda/**
+  - .github/filters.yaml
+
+docs: &docs
+  - docs/**
+  - README.md
+  - CONTRIBUTING.md
+  - LICENSE.md
+  - CITATION.cff
+
+website: &website
+  - *docs
+  - *agda
+  - website/**
+  - CONTRIBUTORS.toml
+  - references.bib
+  - book.toml
+  - config/latex-macros.txt
+  - scripts/generate_*.py
+  - scripts/preprocessor_*.py
+  - scripts/utils/**
+  - scripts/__init__.py
+  - scripts/requirements.txt
+
+typecheck:
+  - *agda
+  - .github/workflows/ci.yaml
+
+links:
+  - *website
+  - scripts/generate_noagda_html.py
+  - .github/workflows/ci.yaml
+
+benchmark: &benchmark
+  - *agda
+  - scripts/typechecking_profile_parser.py
+  - .github/workflows/clean-build.yaml
+
+pages:
+  - *website
+  - *benchmark
+  - scripts/generate_dependency_graph_rendering.py
+  - .github/workflows/pages.yaml
