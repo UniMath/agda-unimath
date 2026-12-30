@@ -21,19 +21,23 @@ In order to contribute to the agda-unimath library you will additionally need:
 1. `git`
 2. `make`
 3. `python` version 3.10 or newer
-4. The python libraries `pre-commit`, `pybtex`, `tomli`, and `graphviz`. These
-   can be installed by running
+4. [`prek`](https://prek.j178.dev/) or [`pre-commit`](https://pre-commit.com/)
+   to [run the hooks](#pre-commit-hooks), which are used for library quality
+   checks. The `prek` tool is preferred as it is a faster alternative to
+   pre-commit.
+5. The Python libraries `pybtex`, `tomli`, and `graphviz` for the website.
+   Install them by running
    ```shell
    python3 -m pip install -r scripts/requirements.txt
    ```
-5. `rust` version 1.68 or newer
-6. `mdbook` version 4.34 or newer, along with the `catppuccin`, `katex`,
+6. `rust` version 1.68 or newer
+7. `mdbook` version 4.34 or newer, along with the `catppuccin`, `katex`,
    `linkcheck`, and `pagetoc` plugins. These can be installed by running the
    command
    ```shell
    make install-website-dev
    ```
-7. `graphviz` with the `sfdp` layout engine. On Ubuntu, install both `graphviz`
+8. `graphviz` with the `sfdp` layout engine. On Ubuntu, install both `graphviz`
    and `libgvplugin-neato-layout8`.
 
 All of these can also be installed in one go by using `nix`. In the section
@@ -313,8 +317,9 @@ some rule violations in your commits, and for most violations they will also
 automatically apply the required changes.
 
 To utilize these hooks, if you did not install your environment using Nix, you
-will need to install the `pre-commit` tool and the hooks' Python dependencies.
-The easiest way to accomplish this is by using the Python package manager `pip`.
+will need to install [`prek`](https://prek.j178.dev/) or
+[`pre-commit`](https://pre-commit.com/), and the hooks' Python dependencies. The
+`prek` tool is preferred as it is a faster alternative to `pre-commit`.
 
 First, make sure that you have the latest version of Python and pip installed on
 your computer; the hooks require Python 3.10 or newer. Then run the following
@@ -327,11 +332,11 @@ python3 -m pip install -r scripts/requirements.txt
 Note that Python keeps the installed dependencies separate for different Python
 versions, so if you update Python, you need to re-run the above command.
 
-Now, before you submit a Pull Request (PR) next time, you can run `pre-commit`
-by staging your changes and executing the command `make pre-commit` from the
-repository's main folder.
+Now, before you submit a Pull Request (PR) next time, you can run our quality
+checks by staging your changes and executing the command `make pre-commit` from
+the repository's main folder.
 
-Keep in mind that `pre-commit` is also a part of the Continuous Integration
+Keep in mind that these checks is also a part of the Continuous Integration
 (CI), so any PR that violates the enforced conventions will be automatically
 blocked from merging.
 
@@ -382,7 +387,7 @@ reach out to us on the
 [Univalent Agda discord server](https://discord.gg/Zp2e8hYsuX). Our community is
 here to help and ensure you have a smooth experience.
 
-### I have installed `make pre-commit` on my Debian-based system, but the `pre-commit` command isn't recognized. What should I do?
+### I have installed `pre-commit` on my Debian-based system, but the `pre-commit` command isn't recognized. What should I do?
 
 This issue can arise if the `pre-commit` executable gets placed in the
 `~/.local/bin` directory, which might not be in your system's `PATH`.
