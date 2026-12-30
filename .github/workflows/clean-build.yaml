@@ -21,8 +21,8 @@ jobs:
         with:
           path: repo
 
-      - name: Setup Agda ${{ matrix.agda }} (prebuilt)
-        uses: ./repo/.github/actions/setup-agda
+      - name: Setup Agda ${{ matrix.agda }}
+        uses: agda/agda-setup-action@v1
         with:
           agda-version: ${{ matrix.agda }}
 
