@@ -40,7 +40,7 @@ open import foundation-core.sections
 ## Idea
 
 A {{#concept "decidable retract" Disambiguation="of types"}} `A` of a type `B`
-is the data of pair of maps
+is the data of a pair of maps
 
 ```text
       i       r

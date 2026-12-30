@@ -59,7 +59,7 @@ module _
 
 ## Properties
 
-### We characterize the identity type of `nonim f`
+### Characterizing equality in the complement of the image
 
 ```agda
 module _
@@ -93,7 +93,7 @@ module _
   eq-Eq-nonim x y = map-inv-is-equiv (is-equiv-Eq-eq-nonim x y)
 ```
 
-### The nonimage inclusion is an embedding
+### The inclusion of the complement of the image is an embedding
 
 ```agda
 abstract
@@ -107,7 +107,7 @@ emb-nonim :
 emb-nonim f = (inclusion-nonim f , is-emb-inclusion-nonim f)
 ```
 
-### The nonimage inclusion is injective
+### The inclusion of the complement of the image is injective
 
 ```agda
 abstract
@@ -118,7 +118,7 @@ abstract
     is-injective-is-emb (is-emb-inclusion-nonim f)
 ```
 
-### The nonimage of a map into a truncated type is truncated
+### The complement of the image of a map into a truncated type is truncated
 
 ```agda
 abstract
@@ -134,7 +134,7 @@ nonim-Truncated-Type k X f =
   ( nonim f , is-trunc-nonim k f (is-trunc-type-Truncated-Type X))
 ```
 
-### The nonimage of a map into a proposition is a proposition
+### The complement of the image of a map into a proposition is a proposition
 
 ```agda
 abstract
@@ -149,7 +149,7 @@ nonim-Prop :
 nonim-Prop X f = nonim-Truncated-Type neg-two-𝕋 X f
 ```
 
-### The nonimage of a map into a set is a set
+### The complement of the image of a map into a set is a set
 
 ```agda
 abstract
@@ -164,7 +164,7 @@ nonim-Set :
 nonim-Set X f = nonim-Truncated-Type (neg-one-𝕋) X f
 ```
 
-### The nonimage of a map into a 1-type is a 1-type
+### The complement of the image of a map into a 1-type is a 1-type
 
 ```agda
 abstract
