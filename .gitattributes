@@ -1,1 +1,2 @@
 *.lagda.md linguist-language=Agda
+/flake.lock linguist-generated
