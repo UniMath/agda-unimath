@@ -336,7 +336,7 @@ Now, before you submit a Pull Request (PR) next time, you can run our quality
 checks by staging your changes and executing the command `make pre-commit` from
 the repository's main folder.
 
-Keep in mind that these checks is also a part of the Continuous Integration
+Keep in mind that these checks are also a part of the Continuous Integration
 (CI), so any PR that violates the enforced conventions will be automatically
 blocked from merging.
 
