@@ -19,7 +19,7 @@ jobs:
         agda: ['2.9.0']
     steps:
       - name: Checkout our repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: repo
 
@@ -37,7 +37,7 @@ jobs:
           make check-profile 2> temp/memory-results.txt | tee temp/benchmark-results.txt
 
       - name: Save Agda build cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: repo/_build
           key:
@@ -82,7 +82,7 @@ jobs:
           external-data-json-path: benchmark-cache/data.json
 
       - name: Publish profiling CSV artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: 'Library profiling history'
           path: './benchmark-cache/data.csv'
