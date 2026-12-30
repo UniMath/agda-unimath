@@ -2,8 +2,8 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "quality-test",
-      "detail": "Run GitHub tests",
+      "label": "quality-check",
+      "detail": "Run GitHub checks",
       "problemMatcher": [],
       "group": {
         "kind": "test",
