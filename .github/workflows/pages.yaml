@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-26.04
     strategy:
       matrix:
-        agda: ['2.8.0']
+        agda: ['2.9.0']
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
