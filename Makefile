@@ -104,7 +104,7 @@ check-profile: $(SOURCE_DIR)/everything.lagda.md
 	@# Remove cached build data
 	@rm -Rf ./$(AGDA_BUILD)/
 	@# Call agda directly to circumvent pre-allocation of heap
-	@agda +RTS -M8G -RTS ${AGDAPROFILEFLAGS} $<
+	@agda ${AGDAPROFILEFLAGS} $<
 
 # Convert module path to directory path (replace dots with slashes)
 MODULE_DIR = $(subst .,/,$(MODULE))
@@ -179,6 +179,7 @@ website-prepare: agda-html ./$(MDBOOK_SRC)/SUMMARY.md ./$(MDBOOK_SRC)/CONTRIBUTO
 	@# Copies the files from `$(DOCS_DIR)` to `$(MDBOOK_SRC)`, not just the literal `$(DOCS_DIR)` directory
 	@# The following works consistently across BSD (MacOS) and GNU (Linux)
 	@cp -r ./$(DOCS_DIR)/. ./$(MDBOOK_SRC)
+	@cp -r ./$(WEBSITE_DIR)/benchmarks ./$(MDBOOK_SRC)
 	@cp -r ./$(WEBSITE_IMAGES) ./$(MDBOOK_SRC)/website
 	@cp -r ./$(WEBSITE_CSS) ./$(MDBOOK_SRC)/website
 	@cp -r ./$(WEBSITE_JS) ./$(MDBOOK_SRC)/website
