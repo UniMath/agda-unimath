@@ -2,7 +2,7 @@
   description = "agda-unimath";
 
   inputs = {
-    # Unstable has Agda 2.8.0
+    agda.url = "github:agda/agda/v2.9.0";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     # Nixpkgs with tested versions of mdbook crates;
@@ -15,11 +15,14 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-mdbook, flake-utils, mdbook-catppuccin }:
+  outputs = { self, agda, nixpkgs, nixpkgs-mdbook, flake-utils, mdbook-catppuccin }:
     flake-utils.lib.eachDefaultSystem
       (system:
         let
           pkgs = nixpkgs.legacyPackages."${system}";
+          agdaPackages = pkgs.agdaPackages.override {
+            Agda = agda.packages.${system}.base;
+          };
           pkgs-mdbook = nixpkgs-mdbook.legacyPackages."${system}";
           # We aim to support Python 3.10 as long as Ubuntu 22.24 has LTS,
           # since it ships with that version
@@ -65,7 +68,7 @@
           };
         in
         {
-          packages.agda-unimath = pkgs.agdaPackages.callPackage agda-unimath-package { };
+          packages.agda-unimath = agdaPackages.callPackage agda-unimath-package { };
           packages.default = self.packages."${system}".agda-unimath;
 
           devShells.default = pkgs.mkShell {

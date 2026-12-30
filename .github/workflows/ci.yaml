@@ -31,15 +31,15 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        agda: ['2.8.0']
+        agda: ['2.9.0']
     steps:
       - name: Checkout our repository
         uses: actions/checkout@v7
         with:
           path: repo
 
-      - name: Setup Agda ${{ matrix.agda }} (prebuilt)
-        uses: ./repo/.github/actions/setup-agda
+      - name: Setup Agda ${{ matrix.agda }}
+        uses: agda/agda-setup-action@v1
         with:
           agda-version: ${{ matrix.agda }}
 

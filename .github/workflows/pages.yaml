@@ -30,7 +30,7 @@ jobs:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     strategy:
       matrix:
-        agda: ['2.8.0']
+        agda: ['2.9.0']
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -48,8 +48,8 @@ jobs:
           # We need the entire history for contributor information
           fetch-depth: 0
 
-      - name: Setup Agda ${{ matrix.agda }} (prebuilt)
-        uses: ./repo/.github/actions/setup-agda
+      - name: Setup Agda ${{ matrix.agda }}
+        uses: agda/agda-setup-action@v1
         with:
           agda-version: ${{ matrix.agda }}
 
