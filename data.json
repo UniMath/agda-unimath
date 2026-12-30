@@ -1,5 +1,5 @@
 {
-  "lastUpdate": 1798622448481,
+  "lastUpdate": 1798627000081,
   "repoUrl": "https://github.com/UniMath/agda-unimath",
   "entries": {
     "Benchmark": [
@@ -18937,6 +18937,40 @@
           {
             "name": "total_memory_in_use",
             "value": 6138,
+            "unit": "MiB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "fredrbak@gmail.com",
+            "name": "Fredrik Bakke",
+            "username": "fredrik-bakke"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d20773a763e48370ee46ffa9a876fb9334c92c63",
+          "message": "chore: Misc editor configuration edits (#2043)\n\nJust some editor configuration edits. Will merge without review.",
+          "timestamp": "2026-12-30T10:25:20Z",
+          "tree_id": "c39497097559edfd3b2142bc7e656b311bdbca4e",
+          "url": "https://github.com/UniMath/agda-unimath/commit/d20773a763e48370ee46ffa9a876fb9334c92c63"
+        },
+        "date": 1798627000077,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total",
+            "value": 645032,
+            "unit": "ms"
+          },
+          {
+            "name": "total_memory_in_use",
+            "value": 6177,
             "unit": "MiB"
           }
         ]
