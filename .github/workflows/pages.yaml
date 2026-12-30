@@ -119,7 +119,6 @@ jobs:
       - name: Include benchmark history
         working-directory: repo/book/html/benchmarks
         run: |
-          # The full checkout includes the benchmark-history branch.
           git show origin/benchmark-history:data.json > data.json
           git show origin/benchmark-history:data.csv > data.csv
           printf 'window.BENCHMARK_DATA = ' > data.js
