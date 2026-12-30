@@ -1,5 +1,5 @@
 {
-  "lastUpdate": 1798627000081,
+  "lastUpdate": 1798648225412,
   "repoUrl": "https://github.com/UniMath/agda-unimath",
   "entries": {
     "Benchmark": [
@@ -18971,6 +18971,40 @@
           {
             "name": "total_memory_in_use",
             "value": 6177,
+            "unit": "MiB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "fredrbak@gmail.com",
+            "name": "Fredrik Bakke",
+            "username": "fredrik-bakke"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "528100d116a1f867f6ea7f33681a02ff19f4196b",
+          "message": "Bump Agda to 2.9.0 (#2036)\n\n~~Also enables multithreaded typechecking for the library~~(Apparantly\nthere's an issue with multithreaded typechecking so this has been\nredisabled). Additionally, I configure diff drivers for git, which makes\nthem look a little nicer.\n\nCo-authored-by: ElifUskuplu\n<77177090+ElifUskuplu@users.noreply.github.com>",
+          "timestamp": "2026-12-30T17:24:19+01:00",
+          "tree_id": "15d01b93bd398f53ea8760a3e446439051aa8dd2",
+          "url": "https://github.com/UniMath/agda-unimath/commit/528100d116a1f867f6ea7f33681a02ff19f4196b"
+        },
+        "date": 1798648225407,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total",
+            "value": 334088,
+            "unit": "ms"
+          },
+          {
+            "name": "total_memory_in_use",
+            "value": 6894,
             "unit": "MiB"
           }
         ]
