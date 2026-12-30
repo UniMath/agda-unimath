@@ -46,6 +46,13 @@ concept-subconcept : ...
 concept-subconcept = ...
 ```
 
+### Test
+
+```agda
+test : ...
+test = ...
+```
+
 ## See also
 
 - An instructive example of a file with the expected structure is
