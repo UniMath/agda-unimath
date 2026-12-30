@@ -3,7 +3,7 @@
   "tasks": [
     {
       "label": "quality-check",
-      "detail": "Run GitHub checks",
+      "detail": "Run library quality checks",
       "problemMatcher": [],
       "group": {
         "kind": "test",
