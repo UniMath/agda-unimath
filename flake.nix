@@ -25,7 +25,6 @@
           # since it ships with that version
           python = pkgs.python310.withPackages (p: with p; [
             # Keep in sync with scripts/requirements.txt
-            # pre-commit <- not installed as a Python package but as a binary below
             pybtex
             tomli
             graphviz
@@ -80,7 +79,7 @@
               # maintenance scripts
               python
               # pre-commit checks
-              pre-commit
+              (pkgs.prek or pre-commit)
               pkgs.nodejs
             ] ++ (with pkgs-mdbook; [
               # working on the website
