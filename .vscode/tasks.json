@@ -44,8 +44,8 @@
       "label": "pre-commit",
       "detail": "Check and fix code conventions",
       "type": "shell",
-      "command": "pre-commit",
-      "args": ["run", "--all-files"],
+      "command": "make",
+      "args": ["pre-commit-hooks"],
       "problemMatcher": [],
       "hide": true,
       "presentation": {
