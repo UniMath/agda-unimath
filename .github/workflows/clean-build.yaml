@@ -12,6 +12,8 @@ concurrency:
 jobs:
   typecheck-clean:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Update the benchmark-history branch
     strategy:
       matrix:
         agda: ['2.8.0']
@@ -27,8 +29,9 @@ jobs:
           agda-version: ${{ matrix.agda }}
 
       - name: Typecheck library with profiling
+        shell: bash
+        working-directory: repo
         run: |
-          cd repo
           agda --version
           mkdir -p temp
           make check-profile 2> temp/memory-results.txt | tee temp/benchmark-results.txt
@@ -41,47 +44,58 @@ jobs:
             ${{ runner.os }}-check-${{ github.ref }}-${{ matrix.agda }}-${{
             hashFiles('repo/src/**') }}
 
-      - name: Download previous typechecking profile
+      - name: Check out benchmark history
+        id: history
+        working-directory: repo
         run: |
-          mkdir -p benchmark-cache
-          curl 'https://agda-unimath-benchmarks.netlify.app/data.json' -o benchmark-cache/data.json
-          # Stop if there is no initial data (the server gave us an HTML instead of a JSON)
-          (head -1 benchmark-cache/data.json | grep -v DOCTYPE) || { rm benchmark-cache/data.json; exit 0; }
-          curl 'https://agda-unimath-benchmarks.netlify.app/data.csv' -o benchmark-cache/data.csv
+          history=$(git ls-remote --heads origin refs/heads/benchmark-history)
+          if [ -n "$history" ]; then
+            git fetch --depth=1 origin refs/heads/benchmark-history
+            git worktree add -b benchmark-history ../benchmark-cache FETCH_HEAD
+          else
+            git worktree add --orphan -b benchmark-history ../benchmark-cache
+            if ${{ github.repository != 'UniMath/agda-unimath' }}; then exit 0; fi
+            curl -fsSLO --fail-early --retry 3 --output-dir ../benchmark-cache \
+              'https://agda-unimath-benchmarks.netlify.app/data.{json,csv}'
+          fi
+          cd ../benchmark-cache
+          jq -e '.entries.Benchmark | length > 0' data.json
+          grep -q '^Total,ms,' data.csv
+          if grep -Fq "$GITHUB_SHA" data.csv; then
+            echo 'recorded=true' >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Process new profiling data
+        if: steps.history.outputs.recorded != 'true'
+        working-directory: repo
         run: |
-          cd repo
           python3 scripts/typechecking_profile_parser.py \
             temp/benchmark-results.txt temp/memory-results.txt \
-            temp/benchmark-results.json ../benchmark-cache/data.csv \
-            ${{ github.sha }}
+            temp/benchmark-results.json ../benchmark-cache/data.csv "$GITHUB_SHA"
 
       - name: Merge JSON profiling data
-        uses: rhysd/github-action-benchmark@v1
+        if: steps.history.outputs.recorded != 'true'
+        uses: benchmark-action/github-action-benchmark@v1
         with:
-          tool: 'customSmallerIsBetter'
-          # Location of the new data
-          output-file-path: './repo/temp/benchmark-results.json'
-          # Location of the aggregate data
-          external-data-json-path: './benchmark-cache/data.json'
+          tool: customSmallerIsBetter
+          output-file-path: repo/temp/benchmark-results.json
+          external-data-json-path: benchmark-cache/data.json
 
-      - name: Publish the profiling CSV as an artifact
+      - name: Publish profiling CSV artifact
         uses: actions/upload-artifact@v4
         with:
           name: 'Library profiling history'
           path: './benchmark-cache/data.csv'
 
-      - name: Prepare new revision of the profiling website
+      - name: Update `benchmark-history` branch
+        working-directory: benchmark-cache
         run: |
-          mkdir -p benchmark-website
-          cp repo/website/benchmarks/index.html benchmark-website/
-          cp benchmark-cache/data.* benchmark-website/
-          echo 'window.BENCHMARK_DATA =' | cat - benchmark-cache/data.json > benchmark-website/data.js
-
-      - name: Deploy the new profiling website
-        env:
-          NETLIFY_SITE_ID: ${{ secrets.PERF_SITE_ID }}
-          NETLIFY_AUTH_TOKEN: ${{ secrets.PERF_SITE_KEY }}
-        run: |
-          npx netlify-cli deploy --prod --dir=benchmark-website
+          # Do not publish if the two files disagree on commit history
+          header=$(jq -r '["name", "unit", .entries.Benchmark[].commit.id] | join(",")' data.json)
+          test "$header" = "$(head -n 1 data.csv | tr -d '\r')"
+          git add data.json data.csv
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update benchmark history for $GITHUB_SHA"
+          git push origin benchmark-history
