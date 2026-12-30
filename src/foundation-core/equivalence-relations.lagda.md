@@ -13,6 +13,7 @@ open import foundation.fundamental-theorem-of-identity-types
 open import foundation.inhabited-subtypes
 open import foundation.logical-equivalences
 open import foundation.propositional-truncations
+open import foundation.raising-universe-levels-unit-type
 open import foundation.subtype-identity-principle
 open import foundation.unit-type
 open import foundation.universe-levels
@@ -28,8 +29,11 @@ open import foundation-core.torsorial-type-families
 
 ## Idea
 
-An equivalence relation is a relation valued in propositions, which is
-reflexive,symmetric, and transitive.
+An
+{{#concept "equivalence relation" WDID=Q130998 WD="equivalence relation" Agda=equivalence-relation}}
+is a [relation](foundation.binary-relations.md) valued in
+[propositions](foundation-core.propositions.md), which is reflexive, symmetric,
+and transitive.
 
 ## Definition
 

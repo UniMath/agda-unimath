@@ -15,9 +15,12 @@ open import foundation.contractible-types
 open import foundation.coproduct-types
 open import foundation.decidable-types
 open import foundation.dependent-pair-types
+open import foundation.dependent-products-contractible-types
+open import foundation.dependent-products-propositions
 open import foundation.empty-types
 open import foundation.equality-dependent-pair-types
 open import foundation.equivalences
+open import foundation.equivalences-contractible-types
 open import foundation.function-types
 open import foundation.functoriality-coproduct-types
 open import foundation.identity-types
@@ -26,6 +29,7 @@ open import foundation.negated-equality
 open import foundation.negation
 open import foundation.propositions
 open import foundation.subtypes
+open import foundation.subuniverse-of-contractible-types
 open import foundation.torsorial-type-families
 open import foundation.transport-along-identifications
 open import foundation.type-arithmetic-coproduct-types
@@ -480,10 +484,6 @@ module _
             ( λ y → edge-Directed-Graph G x y × walk-Directed-Graph G y r)
           by
           left-unit-law-coproduct-is-empty
-            ( r ＝ x)
-            ( Σ ( vertex-Directed-Graph G)
-                ( λ y →
-                  edge-Directed-Graph G x y × walk-Directed-Graph G y r))
             ( is-not-root-has-unique-direct-successor-Directed-Graph x
               ( H x)
               ( y , e))
@@ -602,10 +602,7 @@ module _
     is-contr-equiv'
       ( ( is-root-Directed-Tree T x) +
         ( Σ (node-Directed-Tree T) (edge-Directed-Tree T x)))
-      ( left-unit-law-coproduct-is-empty
-        ( is-root-Directed-Tree T x)
-        ( Σ (node-Directed-Tree T) (edge-Directed-Tree T x))
-        ( f))
+      ( left-unit-law-coproduct-is-empty f)
       ( unique-direct-successor-Directed-Tree x)
 
   abstract

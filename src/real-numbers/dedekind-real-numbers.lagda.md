@@ -18,6 +18,7 @@ open import foundation.binary-transport
 open import foundation.conjunction
 open import foundation.coproduct-types
 open import foundation.dependent-pair-types
+open import foundation.dependent-products-propositions
 open import foundation.disjoint-subtypes
 open import foundation.disjunction
 open import foundation.embeddings
@@ -29,11 +30,13 @@ open import foundation.functoriality-dependent-pair-types
 open import foundation.identity-types
 open import foundation.logical-equivalences
 open import foundation.negation
+open import foundation.powersets
 open import foundation.propositions
 open import foundation.sets
 open import foundation.similarity-subtypes
 open import foundation.subtypes
 open import foundation.transport-along-identifications
+open import foundation.type-arithmetic-empty-type
 open import foundation.universal-quantification
 open import foundation.universe-levels
 
@@ -254,9 +257,8 @@ module _
       is-in-upper-cut-ℝ x q →
       le-ℚ p q
     le-lower-upper-cut-ℝ H H' =
-      rec-coproduct
-        ( id)
-        ( λ I → ex-falso (is-disjoint-cut-ℝ x p (H , leq-upper-cut-ℝ x I H')))
+      map-right-unit-law-coproduct-is-empty
+        ( λ I → is-disjoint-cut-ℝ x p (H , leq-upper-cut-ℝ x I H'))
         ( decide-le-leq-ℚ p q)
 
     leq-lower-upper-cut-ℝ :

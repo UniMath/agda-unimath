@@ -21,7 +21,6 @@ open import foundation.irrefutable-equality
 open import foundation.logical-equivalences
 open import foundation.negation
 open import foundation.propositional-truncations
-open import foundation.raising-universe-levels
 open import foundation.retracts-of-types
 open import foundation.transport-along-identifications
 open import foundation.type-arithmetic-empty-type
@@ -30,6 +29,8 @@ open import foundation.universe-levels
 
 open import foundation-core.cartesian-product-types
 open import foundation-core.function-types
+open import foundation-core.propositions
+open import foundation-core.raising-universe-levels
 open import foundation-core.retractions
 open import foundation-core.sections
 ```
@@ -292,7 +293,7 @@ module _
 is-fixed-point-is-decidable-is-inhabited :
   {l : Level} {X : UU l} → type-trunc-Prop X → is-decidable X ≃ X
 is-fixed-point-is-decidable-is-inhabited {l} {X} t =
-  right-unit-law-coproduct-is-empty X (¬ X) (is-nonempty-is-inhabited t)
+  right-unit-law-coproduct-is-empty (is-nonempty-is-inhabited t)
 ```
 
 ### The dependent sum of a family of decidable propositions over a decidable base with double negation dense equality is decidable

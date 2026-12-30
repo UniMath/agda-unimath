@@ -10,6 +10,7 @@ module trees.morphisms-directed-trees where
 open import foundation.binary-transport
 open import foundation.contractible-types
 open import foundation.dependent-pair-types
+open import foundation.dependent-products-contractible-types
 open import foundation.equality-dependent-pair-types
 open import foundation.equivalences
 open import foundation.function-types
@@ -286,8 +287,6 @@ module _
     is-root-Directed-Tree S x
   is-root-is-root-node-hom-Directed-Tree x H =
     map-right-unit-law-coproduct-is-empty
-      ( is-root-Directed-Tree S x)
-      ( Σ (node-Directed-Tree S) (edge-Directed-Tree S x))
       ( λ (y , e) →
         no-direct-successor-root-Directed-Tree T
           ( tr

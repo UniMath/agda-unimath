@@ -35,7 +35,7 @@ open import foundation-core.truncation-levels
 The {{#concept "complement" Disambiguation="of the image of a map" Agda=nonim}}
 of the [image](foundation.images.md) of a map `f : A → B` is the collection of
 elements `y` in `B` such that the fiber of `f` over `y` is
-[empty](foundation.empty-types.md).
+[empty](foundation.empty-types.md). We also call this the _nonimage_ of `f`.
 
 ## Definitions
 
@@ -178,3 +178,8 @@ nonim-1-Type :
   (f : A → type-1-Type X) → 1-Type (l1 ⊔ l2)
 nonim-1-Type X f = nonim-Truncated-Type zero-𝕋 X f
 ```
+
+## See also
+
+- [Nonsurjective maps](foundation.nonsurjective-maps.md): maps whose nonimage is
+  inhabited.

@@ -18,6 +18,7 @@ open import elementary-number-theory.strict-inequality-natural-numbers
 open import foundation.cartesian-product-types
 open import foundation.decidable-types
 open import foundation.dependent-pair-types
+open import foundation.dependent-products-propositions
 open import foundation.empty-types
 open import foundation.identity-types
 open import foundation.negated-equality
@@ -87,8 +88,6 @@ le-one-quotient-div-is-proper-divisor-ℕ :
   d ≠ x → le-ℕ 1 (quotient-div-ℕ d x H)
 le-one-quotient-div-is-proper-divisor-ℕ d x f H g =
   map-left-unit-law-coproduct-is-empty
-    ( is-one-ℕ (quotient-div-ℕ d x H))
-    ( le-ℕ 1 (quotient-div-ℕ d x H))
     ( map-neg (eq-is-one-quotient-div-ℕ d x H) g)
     ( eq-or-le-leq-ℕ' 1
       ( quotient-div-ℕ d x H)

@@ -9,6 +9,7 @@ module elementary-number-theory.divisibility-natural-numbers where
 ```agda
 open import elementary-number-theory.addition-natural-numbers
 open import elementary-number-theory.distance-natural-numbers
+open import elementary-number-theory.equality-natural-numbers
 open import elementary-number-theory.inequality-natural-numbers
 open import elementary-number-theory.multiplication-natural-numbers
 open import elementary-number-theory.natural-numbers
@@ -17,8 +18,10 @@ open import elementary-number-theory.strict-inequality-natural-numbers
 open import foundation.action-on-identifications-functions
 open import foundation.binary-relations
 open import foundation.dependent-pair-types
+open import foundation.dependent-products-propositions
 open import foundation.empty-types
 open import foundation.identity-types
+open import foundation.injective-maps
 open import foundation.logical-equivalences
 open import foundation.negated-equality
 open import foundation.negation
@@ -547,8 +550,6 @@ abstract
     le-ℕ (quotient-div-ℕ d x H) x
   le-quotient-div-ℕ d x f H g =
     map-left-unit-law-coproduct-is-empty
-      ( quotient-div-ℕ d x H ＝ x)
-      ( le-ℕ (quotient-div-ℕ d x H) x)
       ( map-neg (is-one-divisor-ℕ d x f H) g)
       ( eq-or-le-leq-ℕ
         ( quotient-div-ℕ d x H)

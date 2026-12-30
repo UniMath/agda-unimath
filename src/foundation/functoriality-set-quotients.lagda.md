@@ -11,6 +11,7 @@ module foundation.functoriality-set-quotients where
 ```agda
 open import foundation.action-on-identifications-functions
 open import foundation.dependent-pair-types
+open import foundation.dependent-products-propositions
 open import foundation.equivalence-extensionality
 open import foundation.fundamental-theorem-of-identity-types
 open import foundation.homotopy-induction
@@ -40,7 +41,8 @@ open import foundation-core.torsorial-type-families
 
 ## Idea
 
-Set quotients act functorially on types equipped with equivalence relations.
+[Set quotients](foundation.set-quotients.md) act functorially on types equipped
+with [equivalence relations](foundation.equivalence-relations.md).
 
 ## Definition
 

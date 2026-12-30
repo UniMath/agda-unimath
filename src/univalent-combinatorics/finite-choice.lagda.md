@@ -83,9 +83,10 @@ module _
       is-finite X →
       ((x : X) → is-inhabited (Y x)) → is-inhabited ((x : X) → Y x)
     finite-choice is-finite-X H =
-      apply-universal-property-trunc-Prop is-finite-X
-        ( trunc-Prop ((x : X) → Y x))
+      rec-trunc-Prop
+        ( is-inhabited-Prop _)
         ( λ e → finite-choice-count e H)
+        ( is-finite-X)
 ```
 
 ```agda
@@ -193,3 +194,7 @@ module _
         ( double-negation-type-Prop ((x : X) → Y x))
         ( λ e → finite-double-negation-choice-count e H)
 ```
+
+## See also
+
+- [Distributivity of set truncation over finite products](univalent-combinatorics.distributivity-of-set-truncation-over-finite-products.md)

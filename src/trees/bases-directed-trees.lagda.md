@@ -13,9 +13,12 @@ open import foundation.action-on-identifications-functions
 open import foundation.contractible-types
 open import foundation.coproduct-types
 open import foundation.dependent-pair-types
+open import foundation.dependent-products-contractible-types
+open import foundation.dependent-products-propositions
 open import foundation.empty-types
 open import foundation.equality-dependent-pair-types
 open import foundation.equivalences
+open import foundation.equivalences-contractible-types
 open import foundation.function-types
 open import foundation.functoriality-dependent-pair-types
 open import foundation.identity-types
@@ -285,11 +288,7 @@ module _
       ( is-root-Directed-Tree T x +
         Σ ( base-Directed-Tree T)
           ( walk-Directed-Tree T x ∘ node-base-Directed-Tree T))
-      ( left-unit-law-coproduct-is-empty
-        ( is-root-Directed-Tree T x)
-        ( Σ ( base-Directed-Tree T)
-          ( walk-Directed-Tree T x ∘ node-base-Directed-Tree T))
-        ( f))
+      ( left-unit-law-coproduct-is-empty f)
       ( unique-walk-to-base-Directed-Tree x)
 
   walk-to-base-is-proper-node-Directed-Tree :

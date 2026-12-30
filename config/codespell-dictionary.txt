@@ -4,6 +4,7 @@ Kratowsky->Kuratowski
 Kuratowsky->Kuratowski
 Lavwere->Lawvere
 ahda->agda
+aight->right,sight
 anamorhpism->anamorphism
 anamorhpisms->anamorphisms
 anamorhpsim->anamorphism
@@ -17,6 +18,7 @@ automorhpsim->automorphism
 automorhpsims->automorphisms
 automorphsim->automorphism
 automorphsims->automorphisms
+bionmial->binomial
 cagegory->category
 characteriation->characterization
 characteriing->characterizing
@@ -31,6 +33,7 @@ conisistsed->consisted
 conisistsing->consisting
 consistsed->consisted
 consistsing->consisting
+diamgram->diagram
 eacy->each,easy
 embeddding->embedding
 embedddings->embeddings
@@ -58,6 +61,7 @@ homomorphsim->homomorphism
 homomorphsims->homomorphisms
 identitification->identification
 identitifications->identifications
+inhanited->inhabited
 isomorhpism->isomorphism
 isomorhpisms->isomorphisms
 isomorhpsim->isomorphism
@@ -79,3 +83,4 @@ morphsims->morphisms
 outout->output
 ringr->ring
 ringrs->rings
+semiorm->seminorm

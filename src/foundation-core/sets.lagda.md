@@ -12,7 +12,6 @@ open import foundation.fundamental-theorem-of-identity-types
 open import foundation.universe-levels
 
 open import foundation-core.contractible-types
-open import foundation-core.embeddings
 open import foundation-core.equivalences
 open import foundation-core.identity-types
 open import foundation-core.injective-maps
@@ -103,11 +102,11 @@ module _
   {l : Level} {A : UU l}
   where
 
-  is-set-has-uip : is-set A → has-uip A
-  is-set-has-uip is-set-A x y = eq-is-prop' (is-set-A x y)
+  has-uip-is-set : is-set A → has-uip A
+  has-uip-is-set is-set-A x y = eq-is-prop' (is-set-A x y)
 
-  has-uip-is-set : has-uip A → is-set A
-  has-uip-is-set uip-A x y = is-prop-all-elements-equal (uip-A x y)
+  is-set-has-uip : has-uip A → is-set A
+  is-set-has-uip uip-A x y = is-prop-all-elements-equal (uip-A x y)
 ```
 
 ### If a reflexive binary relation maps into the identity type of `A`, then `A` is a set
@@ -194,24 +193,6 @@ abstract
     {l1 l2 : Level} (A : UU l1) {B : UU l2} (e : A ≃ B) →
     is-set A → is-set B
   is-set-equiv' = is-trunc-equiv' zero-𝕋
-
-abstract
-  is-set-equiv-is-set :
-    {l1 l2 : Level} {A : UU l1} {B : UU l2} →
-    is-set A → is-set B → is-set (A ≃ B)
-  is-set-equiv-is-set = is-trunc-equiv-is-trunc zero-𝕋
-
-module _
-  {l1 l2 : Level} (A : Set l1) (B : Set l2)
-  where
-
-  equiv-Set : UU (l1 ⊔ l2)
-  equiv-Set = type-Set A ≃ type-Set B
-
-  equiv-set-Set : Set (l1 ⊔ l2)
-  pr1 equiv-set-Set = equiv-Set
-  pr2 equiv-set-Set =
-    is-set-equiv-is-set (is-set-type-Set A) (is-set-type-Set B)
 ```
 
 ### If a type injects into a set, then it is a set

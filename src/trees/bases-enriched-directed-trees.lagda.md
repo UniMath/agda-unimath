@@ -10,7 +10,9 @@ module trees.bases-enriched-directed-trees where
 open import foundation.contractible-types
 open import foundation.coproduct-types
 open import foundation.dependent-pair-types
+open import foundation.dependent-products-contractible-types
 open import foundation.equivalences
+open import foundation.equivalences-contractible-types
 open import foundation.function-types
 open import foundation.functoriality-coproduct-types
 open import foundation.functoriality-dependent-pair-types
@@ -190,12 +192,7 @@ module _
         Σ ( base-Enriched-Directed-Tree A B T)
           ( walk-Enriched-Directed-Tree A B T x ∘
             node-base-Enriched-Directed-Tree A B T))
-      ( left-unit-law-coproduct-is-empty
-        ( is-root-Enriched-Directed-Tree A B T x)
-        ( Σ ( base-Enriched-Directed-Tree A B T)
-            ( walk-Enriched-Directed-Tree A B T x ∘
-              node-base-Enriched-Directed-Tree A B T))
-        ( f))
+      ( left-unit-law-coproduct-is-empty f)
       ( unique-walk-to-base-Enriched-Directed-Tree x)
 
   unique-walk-to-base-direct-successor-Enriched-Directed-Tree :

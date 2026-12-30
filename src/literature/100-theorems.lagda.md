@@ -24,11 +24,20 @@ open import real-numbers.irrationality-square-root-of-two using
 
 ### 3. The denumerability of the rational numbers {#3}
 
-**Author:** [Fredrik Bakke](https://www.ntnu.edu/employees/fredrik.bakke)
+**Author:** [Fredrik Bakke](https://fredrik-bakke.github.io)
 
 ```agda
 open import elementary-number-theory.rational-numbers using
   ( is-countable-ℚ)
+```
+
+### 4. The Pythagorean Theorem
+
+**Author:** [Louis Wasserman](https://github.com/lowasser)
+
+```agda
+open import linear-algebra.orthogonality-real-inner-product-spaces using
+  ( pythagorean-theorem-ℝ-Inner-Product-Space)
 ```
 
 ### 11. The infinitude of primes {#11}
@@ -50,7 +59,7 @@ open import foundation.cantor-schroder-bernstein-escardo using
     Cantor-Schröder-Bernstein)
 ```
 
-**Author:** [Fredrik Bakke](https://www.ntnu.edu/employees/fredrik.bakke)
+**Author:** [Fredrik Bakke](https://fredrik-bakke.github.io)
 
 ```agda
 open import foundation.cantor-schroder-bernstein-decidable-embeddings using
@@ -174,6 +183,29 @@ open import
 ```agda
 open import elementary-number-theory.natural-numbers using
   ( ind-ℕ)
+```
+
+### 78. The Cauchy-Schwarz inequality {#78}
+
+**Author:** [Louis Wasserman](https://github.com/lowasser) and
+[malarbol](http://www.github.com/malarbol)
+
+```agda
+open import linear-algebra.cauchy-schwarz-inequality-complex-inner-product-spaces using
+  ( cauchy-schwarz-inequality-ℂ-Inner-Product-Space)
+open import linear-algebra.cauchy-schwarz-inequality-real-inner-product-spaces using
+  ( cauchy-schwarz-inequality-ℝ-Inner-Product-Space)
+```
+
+### 79. The Intermediate Value Theorem {#79}
+
+**Author:** [Louis Wasserman](https://github.com/lowasser)
+
+```agda
+open import real-analysis.intermediate-value-theorem using
+  ( intermediate-value-theorem-ℝ)
+open import real-analysis.constructive-intermediate-value-theorem using
+  ( constructive-intermediate-value-theorem-ℝ)
 ```
 
 ### 80. The fundamental theorem of arithmetic {#80}

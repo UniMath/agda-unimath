@@ -1,6 +1,6 @@
 # Orthogonal factorization systems
 
-## Examples of higher modalities
+## Instances of higher modalities
 
 {{#include tables/higher-modalities.md}}
 
@@ -17,6 +17,7 @@ open import orthogonal-factorization-systems.connected-maps-at-subuniverses publ
 open import orthogonal-factorization-systems.connected-maps-at-subuniverses-over-type public
 open import orthogonal-factorization-systems.connected-types-at-subuniverses public
 open import orthogonal-factorization-systems.continuation-modalities public
+open import orthogonal-factorization-systems.coproducts-null-types public
 open import orthogonal-factorization-systems.double-lifts-families-of-elements public
 open import orthogonal-factorization-systems.double-negation-sheaves public
 open import orthogonal-factorization-systems.equality-extensions-dependent-maps public
@@ -48,6 +49,7 @@ open import orthogonal-factorization-systems.lifting-operations public
 open import orthogonal-factorization-systems.lifting-structures-on-squares public
 open import orthogonal-factorization-systems.lifts-families-of-elements public
 open import orthogonal-factorization-systems.lifts-maps public
+open import orthogonal-factorization-systems.localizations-at-families-of-maps public
 open import orthogonal-factorization-systems.localizations-at-global-subuniverses public
 open import orthogonal-factorization-systems.localizations-at-maps public
 open import orthogonal-factorization-systems.localizations-at-subuniverses public
