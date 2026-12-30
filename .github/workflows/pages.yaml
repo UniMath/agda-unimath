@@ -8,17 +8,23 @@ on:
         required: true
         default: master
 
-  push:
+  workflow_run:
+    workflows:
+      - Clean build and profiling of library
     branches:
       - master
+    types:
+      - completed
 
-# Cancel previous runs of the same branch
 concurrency:
-  group: '${{ github.workflow }}-${{ github.head_ref || github.run_id }}'
-  cancel-in-progress: true
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   website:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-26.04
     strategy:
       matrix:
@@ -28,6 +34,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
     permissions:
+      contents: read
       pages: write # to deploy to Pages
       id-token: write # to verify the deployment originates from an appropriate source
     steps:
@@ -35,6 +42,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: repo
+          ref: ${{ github.event.workflow_run.head_sha || inputs.ref }}
           # We need the entire history for contributor information
           fetch-depth: 0
 
@@ -106,23 +114,23 @@ jobs:
           cd repo
           make website
 
+      - name: Include benchmark history
+        working-directory: repo/book/html/benchmarks
+        run: |
+          # The full checkout includes the benchmark-history branch.
+          git show origin/benchmark-history:data.json > data.json
+          git show origin/benchmark-history:data.csv > data.csv
+          printf 'window.BENCHMARK_DATA = ' > data.js
+          cat data.json >> data.js
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        if: >-
-          github.ref == 'refs/heads/master' || github.event_name ==
-          'workflow_dispatch'
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
-        if: >-
-          github.ref == 'refs/heads/master' || github.event_name ==
-          'workflow_dispatch'
         with:
           path: repo/book/html
 
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
         id: deployment
-        if: >-
-          github.ref == 'refs/heads/master' || github.event_name ==
-          'workflow_dispatch'
