@@ -56,7 +56,10 @@ else
 	AGDA_MIN_HEAP ?= 4G
 endif
 
-AGDARTS := -j +RTS -H$(AGDA_MIN_HEAP) -M16G -RTS
+# Multithreading is currently disabled due to an upstream issue with Agda 2.9.0
+# which causes this to be slower than singlethreaded typechecking.
+# https://github.com/agda/agda/issues/8354
+AGDARTS := +RTS -H$(AGDA_MIN_HEAP) -M16G -RTS
 AGDAFILES := $(shell find $(SOURCE_DIR) -name temp -prune -o -type f \( -name "*.lagda.md" -not -name "everything.lagda.md" \) -print)
 
 # All our code is in literate Agda, so we could set highlight=code and drop the
