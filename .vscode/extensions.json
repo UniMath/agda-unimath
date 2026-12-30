@@ -1,7 +1,6 @@
 {
   "recommendations": [
     "banacorn.agda-mode",
-    "bbenoist.nix",
     "dbankier.vscode-quick-select",
     "eamodio.gitlens",
     "esbenp.prettier-vscode",
