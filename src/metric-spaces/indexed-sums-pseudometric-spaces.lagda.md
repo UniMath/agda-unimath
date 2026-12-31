@@ -506,40 +506,16 @@ module _
       ( x)
       ( y) →
     sim-fiber-indexed-sum-Pseudometric-Space A P x y
-  sim-indexed-sum-Pseudometric-Space H = (eq-base , sim-fiber)
-    where
-
-    eq-base :
-      base-point-indexed-sum-Pseudometric-Space A P x ＝
-      base-point-indexed-sum-Pseudometric-Space A P y
-    eq-base = pr1 (H one-ℚ⁺)
-
-    sim-fiber :
-      sim-Pseudometric-Space
-        ( P ( base-point-indexed-sum-Pseudometric-Space A P y))
-        ( tr
-          ( type-Pseudometric-Space ∘ P)
-          ( eq-base)
-          ( fiber-point-indexed-sum-Pseudometric-Space A P x))
+  sim-indexed-sum-Pseudometric-Space H with pr1 (H one-ℚ⁺)
+  ... | refl =
+    ( refl ,
+      λ d →
+      is-expansive-map-emb-fiber-indexed-sum-Pseudometric-Space A P
+        ( base-point-indexed-sum-Pseudometric-Space A P x)
+        ( d)
+        ( fiber-point-indexed-sum-Pseudometric-Space A P x)
         ( fiber-point-indexed-sum-Pseudometric-Space A P y)
-    sim-fiber d =
-      tr
-        ( λ e →
-          neighborhood-Pseudometric-Space
-            ( P ( base-point-indexed-sum-Pseudometric-Space A P y))
-            ( d)
-            ( tr
-              ( type-Pseudometric-Space ∘ P)
-              ( e)
-              ( fiber-point-indexed-sum-Pseudometric-Space A P x))
-            ( fiber-point-indexed-sum-Pseudometric-Space A P y))
-        ( has-uip-is-set
-          ( is-set-type-Set A)
-          ( base-point-indexed-sum-Pseudometric-Space A P x)
-          ( base-point-indexed-sum-Pseudometric-Space A P y)
-          ( pr1 (H d))
-          ( eq-base))
-        ( pr2 (H d))
+        ( H d))
 
   iff-sim-indexed-sum-Pseudometric-Space :
     sim-Pseudometric-Space
