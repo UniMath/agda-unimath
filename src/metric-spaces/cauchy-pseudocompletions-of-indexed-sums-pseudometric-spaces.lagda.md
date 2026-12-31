@@ -279,73 +279,28 @@ module _
         ( map-cauchy-approximation-fiber-cauchy-approximation-indexed-sum-Pseudometric-Space)
     is-cauchy-map-cauchy-approximation-fiber-cauchy-approximation-indexed-sum-Pseudometric-Space
       ε δ =
-      tr
-        ( λ z →
-          neighborhood-Pseudometric-Space
-            ( P base-cauchy-approximation-indexed-sum-Pseudometric-Space)
-            ( ε +ℚ⁺ δ)
-            ( z)
-            ( map-cauchy-approximation-fiber-cauchy-approximation-indexed-sum-Pseudometric-Space
-              ( δ)))
-        ( htpy-comp-map-fiber-eq-base-indexed-sum-Pseudometric-Space
-          ( A)
-          ( P)
-          ( all-eq-map-base-cauchy-approximation-indexed-sum-Pseudometric-Space
-            ( ε)
-            ( δ))
-          ( contraction-base-cauchy-approximation-indexed-sum-Pseudometric-Space
-            ( δ))
-          ( contraction-base-cauchy-approximation-indexed-sum-Pseudometric-Space
-            ( ε))
-          ( map-fiber-cauchy-approximation-indexed-sum-Pseudometric-Space
-            ( A)
-            ( P)
-            ( u)
-            ( ε)))
-        ( preserves-neighborhoods-map-isometry-Pseudometric-Space
-          ( P
-            ( map-base-cauchy-approximation-indexed-sum-Pseudometric-Space
-              ( A)
-              ( P)
-              ( u)
-              ( δ)))
-          ( P base-cauchy-approximation-indexed-sum-Pseudometric-Space)
-          ( isometry-fiber-eq-base-indexed-sum-Pseudometric-Space A P
+      is-expansive-map-emb-fiber-indexed-sum-Pseudometric-Space A P
+        ( base-cauchy-approximation-indexed-sum-Pseudometric-Space)
+        ( ε +ℚ⁺ δ)
+        ( map-cauchy-approximation-fiber-cauchy-approximation-indexed-sum-Pseudometric-Space
+          ( ε))
+        ( map-cauchy-approximation-fiber-cauchy-approximation-indexed-sum-Pseudometric-Space
+          ( δ))
+        ( binary-tr
+          ( neighborhood-indexed-sum-Pseudometric-Space A P (ε +ℚ⁺ δ))
+          ( eq-pair-Σ
             ( contraction-base-cauchy-approximation-indexed-sum-Pseudometric-Space
-              ( δ)))
-          ( ε +ℚ⁺ δ)
-          ( tr
-            ( type-Pseudometric-Space ∘ P)
-            ( all-eq-map-base-cauchy-approximation-indexed-sum-Pseudometric-Space
-              ( ε)
-              ( δ))
-            ( map-fiber-cauchy-approximation-indexed-sum-Pseudometric-Space
-              ( A)
-              ( P)
-              ( u)
-              ( ε)))
-          ( map-fiber-cauchy-approximation-indexed-sum-Pseudometric-Space
-            ( A)
-            ( P)
-            ( u)
-            ( δ))
-          ( neighborhood-fiber-neighborhood-indexed-sum-Pseudometric-Space
-            ( A)
-            ( P)
-            ( ε +ℚ⁺ δ)
-            ( map-cauchy-approximation-Pseudometric-Space
-              ( indexed-sum-Pseudometric-Space A P)
-              ( u)
               ( ε))
-            ( map-cauchy-approximation-Pseudometric-Space
-              ( indexed-sum-Pseudometric-Space A P)
-              ( u)
+            ( refl))
+          ( eq-pair-Σ
+            ( contraction-base-cauchy-approximation-indexed-sum-Pseudometric-Space
               ( δ))
-            ( is-cauchy-approximation-map-cauchy-approximation-Pseudometric-Space
-              ( indexed-sum-Pseudometric-Space A P)
-              ( u)
-              ( ε)
-              ( δ))))
+            ( refl))
+          ( is-cauchy-approximation-map-cauchy-approximation-Pseudometric-Space
+            ( indexed-sum-Pseudometric-Space A P)
+            ( u)
+            ( ε)
+            ( δ)))
 
   cauchy-approximation-fiber-cauchy-approximation-indexed-sum-Pseudometric-Space :
     cauchy-approximation-Pseudometric-Space
