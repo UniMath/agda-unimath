@@ -1,5 +1,5 @@
 {
-  "lastUpdate": 1798746622206,
+  "lastUpdate": 1798747440550,
   "repoUrl": "https://github.com/UniMath/agda-unimath",
   "entries": {
     "Benchmark": [
@@ -19141,6 +19141,40 @@
           {
             "name": "total_memory_in_use",
             "value": 6822,
+            "unit": "MiB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "malarbol+git@gmail.com",
+            "name": "malarbol",
+            "username": "malarbol"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "74addcf8cd71bd3198d284dde42c8024ae327024",
+          "message": "Cauchy pseudocompletions of indexed sums of pseudometric spaces (#1806)\n\nThe Cauchy pseudocompletion of an indexed sum is the indexed sum of the\nCauchy pseudocompletions.\n\nThis PR introduces the concept of **indexed sums of pseudometric\nspaces** (same as _indexed sums of metric spaces_ without\nextensionality).\n\nThen, we define:\n- **Cauchy pseudocompletions of indexed sums**;\n- **indexed sums of Cauchy pseudocompletions**:\n\n```text\nmodule _\n  {la lp lp' : Level}\n  (A : Set la)\n  (P : type-Set A → Pseudometric-Space lp lp')\n  where\n\n  cauchy-pseudocompletion-indexed-sum-Pseudometric-Space :\n    Pseudometric-Space (la ⊔ lp ⊔ lp') (la ⊔ lp')\n  cauchy-pseudocompletion-indexed-sum-Pseudometric-Space =\n    cauchy-pseudocompletion-Pseudometric-Space\n      ( indexed-sum-Pseudometric-Space A P)\n\n[...]\n\n  indexed-sum-cauchy-pseudocompletion-Pseudometric-Space :\n    Pseudometric-Space (la ⊔ lp ⊔ lp') (la ⊔ lp')\n  indexed-sum-cauchy-pseudocompletion-Pseudometric-Space =\n    indexed-sum-Pseudometric-Space A\n      ( cauchy-pseudocompletion-Pseudometric-Space ∘ P)\n```\n\nFinally, we construct an isometric equivalence between them to conclude\nthese are _equal_ pseudometric spaces.",
+          "timestamp": "2026-12-31T19:56:16Z",
+          "tree_id": "c01c4e350a47891a614aa48657d0f537cf846622",
+          "url": "https://github.com/UniMath/agda-unimath/commit/74addcf8cd71bd3198d284dde42c8024ae327024"
+        },
+        "date": 1798747440544,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total",
+            "value": 432550,
+            "unit": "ms"
+          },
+          {
+            "name": "total_memory_in_use",
+            "value": 6774,
             "unit": "MiB"
           }
         ]
