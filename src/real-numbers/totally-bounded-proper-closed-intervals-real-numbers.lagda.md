@@ -79,3 +79,34 @@ module _
   pr2 inhabited-totally-bounded-subset-proper-closed-interval-ℝ =
     is-inhabited-subtype-proper-closed-interval-ℝ (l2 ⊔ l) I
 ```
+
+### Every proper closed interval in `ℝ` is compact
+
+```agda
+module _
+  {l1 l2 : Level}
+  (l : Level)
+  (I : proper-closed-interval-ℝ l1 l2)
+  where
+
+  abstract
+    is-compact-metric-space-proper-closed-interval-ℝ :
+      is-compact-Metric-Space
+        ( lsuc (l1 ⊔ l2 ⊔ l))
+        ( metric-space-proper-closed-interval-ℝ (l1 ⊔ l2 ⊔ l) I)
+    is-compact-metric-space-proper-closed-interval-ℝ =
+      ( is-totally-bounded-proper-closed-interval-ℝ l I ,
+        is-complete-closed-subspace-Complete-Metric-Space
+          ( complete-metric-space-ℝ (l1 ⊔ l2 ⊔ l))
+          ( subtype-proper-closed-interval-ℝ (l1 ⊔ l2 ⊔ l) I ,
+            is-closed-subset-proper-closed-interval-ℝ I))
+
+  compact-metric-space-proper-closed-interval-ℝ :
+    Compact-Metric-Space
+      ( lsuc (l1 ⊔ l2 ⊔ l))
+      ( l1 ⊔ l2 ⊔ l)
+      ( lsuc (l1 ⊔ l2 ⊔ l))
+  compact-metric-space-proper-closed-interval-ℝ =
+    ( metric-space-proper-closed-interval-ℝ (l1 ⊔ l2 ⊔ l) I ,
+      is-compact-metric-space-proper-closed-interval-ℝ)
+```
