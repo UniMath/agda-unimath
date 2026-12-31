@@ -86,22 +86,19 @@ jobs:
           crate: mdbook-linkcheck
           version: '0.7.7'
 
-      # Install Python and friends for website generation only where needed
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.10'
-          check-latest: true
-          cache: 'pip'
-
-      - run: python3 -m pip install -r repo/scripts/requirements.txt
+          cache-dependency-glob: repo/scripts/requirements.txt
 
       # Tell mdbook to use only the linkcheck backend
       - name: Check website links and bibtex references
+        working-directory: repo
         env:
           MDBOOK_OUTPUT: '{"linkcheck":{}}'
-        run: |
-          cd repo
-          make SKIPAGDA=1 SKIPAUX=1 website
+          SKIPAGDA: '1'
+          SKIPAUX: '1'
+        run: uv run --with-requirements scripts/requirements.txt make website
 
   pre-commit:
     runs-on: ubuntu-latest
