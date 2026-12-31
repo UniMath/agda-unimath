@@ -566,26 +566,14 @@ module _
       is-equiv-map-unit-linear-interpolation-proper-closed-interval-ℝ
         ( l)
         ( I) ,
-      is-uniformly-continuous-map-is-lipschitz-map-Metric-Space
-        ( metric-space-unit-interval-ℝ (l1 ⊔ l2 ⊔ l))
-        ( metric-space-proper-closed-interval-ℝ (l1 ⊔ l2 ⊔ l) I)
-        ( map-unit-linear-interpolation-proper-closed-interval-ℝ
-          ( l1 ⊔ l2 ⊔ l)
-          ( I))
-        ( map-tot-exists
-          ( λ k H δ (x , _ , _) (y , _ , _) → H δ x y)
-          ( is-lipschitz-real-map-unit-linear-interpolation-proper-closed-interval-ℝ
-            ( I))) ,
-      is-uniformly-continuous-map-is-lipschitz-map-Metric-Space
-        ( metric-space-proper-closed-interval-ℝ (l1 ⊔ l2 ⊔ l) I)
-        ( metric-space-unit-interval-ℝ (l1 ⊔ l2 ⊔ l))
-        ( map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
-          ( l1 ⊔ l2 ⊔ l)
-          ( I))
-        ( map-tot-exists
-          ( λ k H δ (x , _ , _) (y , _ , _) → H δ x y)
-          ( is-lipschitz-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
-            ( I))))
+      map-tot-exists
+        ( λ _ H (x , _) ε (y , _) → H x ε y)
+        ( is-uniformly-continuous-real-map-unit-linear-interpolation-proper-closed-interval-ℝ
+          ( I)) ,
+      map-tot-exists
+        ( λ _ H (x , _) ε (y , _) → H x ε y)
+        ( is-uniformly-continuous-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
+          ( I)))
 ```
 
 ## External links
