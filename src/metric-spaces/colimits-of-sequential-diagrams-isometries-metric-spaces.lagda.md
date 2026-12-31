@@ -95,7 +95,8 @@ under `M`:
  M₀ ----> M₁ ----> M₂ ----> ⋯ ---> M∞
 ```
 
-TODO: prove the universal property of colimits.
+This cocone is universal: for any metric space `X`, the type of isometries
+`M∞ → X` is equivalent to the type of cocones under `M` with codomain `X`.
 
 ## Definitions
 
