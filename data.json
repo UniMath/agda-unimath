@@ -1,5 +1,5 @@
 {
-  "lastUpdate": 1798746016042,
+  "lastUpdate": 1798746622206,
   "repoUrl": "https://github.com/UniMath/agda-unimath",
   "entries": {
     "Benchmark": [
@@ -19107,6 +19107,40 @@
           {
             "name": "total_memory_in_use",
             "value": 6821,
+            "unit": "MiB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "malarbol+git@gmail.com",
+            "name": "malarbol",
+            "username": "malarbol"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "75e79255529ab94a45aa4a9698fedeec89dd3c8f",
+          "message": "Limits of Cauchy filters on (pseudo)metric spaces (#2026)\n\nThis PR introduces the concept of _limit_ of Cauchy filters in\n(pseudo)metric spaces. These are points that belong to all the\nneighborhood subtypes of the Cauchy filter.\n\nBy the bounded property of Cauchy filters, all limits are similar, hence\nequal in a metric space.\n\nRelated to #2015",
+          "timestamp": "2026-12-31T14:44:19-05:00",
+          "tree_id": "ee967f940a939755b1ec76a258f7bb74fe011f89",
+          "url": "https://github.com/UniMath/agda-unimath/commit/75e79255529ab94a45aa4a9698fedeec89dd3c8f"
+        },
+        "date": 1798746622202,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total",
+            "value": 320841,
+            "unit": "ms"
+          },
+          {
+            "name": "total_memory_in_use",
+            "value": 6822,
             "unit": "MiB"
           }
         ]
