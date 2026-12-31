@@ -113,7 +113,7 @@ module _
   (I@(a , b , a<b) : proper-closed-interval-ℝ l1 l2)
   where abstract
 
-  is-section-real-map-inv-unit-interpolation-proper-closed-interval-ℝ :
+  is-section-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ :
     is-section
       ( real-map-unit-linear-interpolation-proper-closed-interval-ℝ
         ( l1 ⊔ l2 ⊔ l)
@@ -121,14 +121,14 @@ module _
       ( real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
         ( l1 ⊔ l2 ⊔ l)
         ( I))
-  is-section-real-map-inv-unit-interpolation-proper-closed-interval-ℝ x =
+  is-section-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ x =
     ( ap-add-ℝ
       ( eq-sim-ℝ
         ( cancel-left-mul-div-ℝ⁺ (positive-diff-le-ℝ a<b) (x -ℝ a)))
       ( refl)) ∙
     ( eq-sim-ℝ (cancel-right-diff-add-ℝ x a))
 
-  is-retraction-real-map-inv-unit-interpolation-proper-closed-interval-ℝ :
+  is-retraction-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ :
     is-retraction
       ( real-map-unit-linear-interpolation-proper-closed-interval-ℝ
         ( l1 ⊔ l2 ⊔ l)
@@ -136,7 +136,8 @@ module _
       ( real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
         ( l1 ⊔ l2 ⊔ l)
         ( I))
-  is-retraction-real-map-inv-unit-interpolation-proper-closed-interval-ℝ x =
+  is-retraction-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
+    x =
     ( ap-mul-ℝ
       ( refl)
       ( eq-sim-ℝ (cancel-right-add-diff-ℝ ((b -ℝ a) *ℝ x) a))) ∙
@@ -152,8 +153,8 @@ module _
       ( real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
         ( l1 ⊔ l2 ⊔ l)
         ( I))
-      ( is-section-real-map-inv-unit-interpolation-proper-closed-interval-ℝ)
-      ( is-retraction-real-map-inv-unit-interpolation-proper-closed-interval-ℝ)
+      ( is-section-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ)
+      ( is-retraction-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ)
 ```
 
 ### The real equivalence induced by linear interpolation
@@ -529,14 +530,14 @@ module _
       ( λ (x , _ , _) →
         eq-type-subtype
           ( subtype-proper-closed-interval-ℝ (l1 ⊔ l2 ⊔ l) I)
-          ( is-section-real-map-inv-unit-interpolation-proper-closed-interval-ℝ
+          ( is-section-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
             ( l)
             ( I)
             ( x)))
       ( λ (x , _ , _) →
         eq-type-subtype
           ( subset-unit-interval-ℝ (l1 ⊔ l2 ⊔ l))
-          ( is-retraction-real-map-inv-unit-interpolation-proper-closed-interval-ℝ
+          ( is-retraction-real-map-inv-unit-linear-interpolation-proper-closed-interval-ℝ
             ( l)
             ( I)
             ( x)))
