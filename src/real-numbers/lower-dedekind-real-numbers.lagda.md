@@ -205,12 +205,9 @@ module _
     ( H ,
       λ q →
         ( is-rounded-lower-type-rounded-lower-type-ℚ L q ,
-          elim-exists
-            ( subtype-rounded-lower-type-ℚ L q)
-            ( λ r (q<r , Lr) →
-              is-downwards-rounded-lower-type-ℚ L r q
-                ( leq-le-ℚ q<r)
-                ( Lr))))
+          leq-subtype-round-lower-type-ℚ
+            ( lower-type-rounded-lower-type-ℚ L)
+            ( q)))
 ```
 
 ## See also
