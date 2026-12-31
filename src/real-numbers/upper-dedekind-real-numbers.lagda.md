@@ -215,12 +215,9 @@ module _
     ( H ,
       λ q →
         ( is-rounded-upper-type-rounded-upper-type-ℚ U q ,
-          elim-exists
-            ( subtype-rounded-upper-type-ℚ U q)
-            ( λ r (r<q , Ur) →
-              is-upwards-rounded-upper-type-ℚ U r q
-                ( leq-le-ℚ r<q)
-                ( Ur))))
+          leq-subtype-round-upper-type-ℚ
+            ( upper-type-rounded-upper-type-ℚ U)
+            ( q)))
 ```
 
 ## See also
