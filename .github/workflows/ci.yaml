@@ -31,19 +31,19 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        agda: ['2.8.0']
+        agda: ['2.9.0']
     steps:
       - name: Checkout our repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: repo
 
-      - name: Setup Agda ${{ matrix.agda }} (prebuilt)
-        uses: ./repo/.github/actions/setup-agda
+      - name: Setup Agda ${{ matrix.agda }}
+        uses: agda/agda-setup-action@v1
         with:
           agda-version: ${{ matrix.agda }}
 
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         id: cache-agda-formalization
         name: Restore Agda formalization cache
         with:
@@ -62,7 +62,7 @@ jobs:
           make check
 
       - name: Save Agda build cache
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: repo/_build
           key: '${{ steps.cache-agda-formalization.outputs.cache-primary-key }}'
@@ -73,7 +73,7 @@ jobs:
   link-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: repo
 
@@ -87,7 +87,7 @@ jobs:
           version: '0.7.7'
 
       # Install Python and friends for website generation only where needed
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.10'
           check-latest: true
@@ -106,9 +106,9 @@ jobs:
   pre-commit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.10'
           check-latest: true

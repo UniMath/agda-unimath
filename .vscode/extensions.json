@@ -1,7 +1,6 @@
 {
   "recommendations": [
     "banacorn.agda-mode",
-    "bbenoist.nix",
     "dbankier.vscode-quick-select",
     "eamodio.gitlens",
     "esbenp.prettier-vscode",
@@ -9,6 +8,7 @@
     "github.vscode-pull-request-github",
     "ms-python.python",
     "ms-python.vscode-pylance",
+    "tamasfe.even-better-toml",
     "oderwat.indent-rainbow",
     "brunnerh.insert-unicode",
     "editorconfig.editorconfig",
