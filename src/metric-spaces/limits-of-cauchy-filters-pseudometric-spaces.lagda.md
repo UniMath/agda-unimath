@@ -78,26 +78,12 @@ module _
     is-limit-cauchy-filter-Pseudometric-Space M U y →
     sim-Pseudometric-Space M x y
   all-sim-is-limit-cauchy-filter-Pseudometric-Space x y Lx Ly d =
-    elim-exists
-      ( neighborhood-prop-Pseudometric-Space M d x y)
-      ( λ ε ε+ε<d →
-        monotonic-neighborhood-Pseudometric-Space
-          ( M)
-          ( x)
-          ( y)
-          ( ε +ℚ⁺ ε)
-          ( d)
-          ( ε+ε<d)
-          ( is-bounded-cauchy-filter-Pseudometric-Space
-            ( M)
-            ( U)
-            ( ε)
-            ( ε)
-            ( x)
-            ( y)
-            ( Lx ε)
-            ( Ly ε)))
-      ( double-le-ℚ⁺ d)
+    let
+      (ε , ε+ε<d) = bound-double-le-ℚ⁺ d
+    in
+      monotonic-neighborhood-Pseudometric-Space M x y (ε +ℚ⁺ ε) d
+        ( ε+ε<d)
+        ( is-bounded-cauchy-filter-Pseudometric-Space M U ε ε x y (Lx ε) (Ly ε))
 ```
 
 ### Points are limits of their image by the unit map of Cauchy filters in pseudometric spaces
