@@ -1,1 +1,13 @@
+# Line endings
+* text=auto eol=lf
+
+# Diff config
+*.md diff=markdown
+*.bib diff=bibtex
+*.py diff=python
+
+# Language configuration
 *.lagda.md linguist-language=Agda
+
+# Generated files
+/flake.lock linguist-generated
