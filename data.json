@@ -1,5 +1,5 @@
 {
-  "lastUpdate": 1798648225412,
+  "lastUpdate": 1798743942273,
   "repoUrl": "https://github.com/UniMath/agda-unimath",
   "entries": {
     "Benchmark": [
@@ -19005,6 +19005,40 @@
           {
             "name": "total_memory_in_use",
             "value": 6894,
+            "unit": "MiB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "malarbol+git@gmail.com",
+            "name": "malarbol",
+            "username": "malarbol"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d4f8767fa7af5c71e47f780a14943a02b0a22ec3",
+          "message": "Rounded lower/upper subsets of ℚ (#1958)\n\nThis PR introduces the following modules: \n- `order-theory.upper-types-preorders`: **upper type in a preorder**,\nduals of `order-theory.lower-types-preorders.lagda.md`, i.e., _lower\ntypes_ in the _opposite_ preorder;\n- `elementary-number-theory.rounded-lower-subsets-rational-numbers`:\n_lower subsets_ `L` of rational numbers such that\n```text\n  ∀ (q : ℚ),  L q ⇒ ∃ (r : ℚ) | (q < r) ∧ L r;\n``` \n- `elementary-number-theory.rounded-upper-subsets-rational-numbers`:\n_upper subsets_ `U` of rational numbers such that\n```text\n  ∀ (r : ℚ),  U r ⇒ ∃ (q : ℚ) | (q < r) ∧ U q;\n```\n\nAny lower/upper subset of `ℚ` can be **rounded**. Moreover, any\nlower/upper set with inhabited rounding defines a lower/upper Dedekind\nreal number.",
+          "timestamp": "2026-12-31T13:58:46-05:00",
+          "tree_id": "cce21837b418c952c08c51acf884021be3094d12",
+          "url": "https://github.com/UniMath/agda-unimath/commit/d4f8767fa7af5c71e47f780a14943a02b0a22ec3"
+        },
+        "date": 1798743942267,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total",
+            "value": 393344,
+            "unit": "ms"
+          },
+          {
+            "name": "total_memory_in_use",
+            "value": 6821,
             "unit": "MiB"
           }
         ]
