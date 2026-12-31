@@ -157,7 +157,9 @@ module _
           ( seq-is-equiv-is-equiv-zero-colimit-sequential-diagram-isometry-Metric-Space
             ( n))))
       ( is-emb-map-isometry-Metric-Space
-        ( seq-metric-space-sequential-diagram-isometry-Metric-Space M (succ-ℕ n))
+        ( seq-metric-space-sequential-diagram-isometry-Metric-Space
+          ( M)
+          ( succ-ℕ n))
         ( metric-space-colimit-sequential-diagram-isometry-Metric-Space M)
         ( seq-isometry-metric-space-colimit-sequential-diagram-isometry-Metric-Space
           ( M)
