@@ -1,5 +1,5 @@
 {
-  "lastUpdate": 1798745650319,
+  "lastUpdate": 1798746016042,
   "repoUrl": "https://github.com/UniMath/agda-unimath",
   "entries": {
     "Benchmark": [
@@ -19073,6 +19073,40 @@
           {
             "name": "total_memory_in_use",
             "value": 6679,
+            "unit": "MiB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "malarbol+git@gmail.com",
+            "name": "malarbol",
+            "username": "malarbol"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b5a9a469b4dd576d98252cb63d90acb0f8609be7",
+          "message": "Metric space of Cauchy filters on a pseudometric space (#2020)\n\nBuilt on top of #2016. Follow up on #2015.\n\nThis PR introduces the metric structure on the type of Cauchy filters on\na pseudometric space (see #2016).\n\nTwo Cauchy filters `U` and `V` are in a `d`-neighborhood if and only if,\n\n```text\n  ∀ (α β : ℚ⁺) (x y : M) → U α x → V β y → N (α + β + d) x y\n```\n\nThis neighborhood relation is an extensional pseudometric structure on\nthe type of Cauchy filters.",
+          "timestamp": "2026-12-31T19:32:30Z",
+          "tree_id": "224a29da2176646d4ac4ea9dfd4a71c7776b9fd7",
+          "url": "https://github.com/UniMath/agda-unimath/commit/b5a9a469b4dd576d98252cb63d90acb0f8609be7"
+        },
+        "date": 1798746016038,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total",
+            "value": 321275,
+            "unit": "ms"
+          },
+          {
+            "name": "total_memory_in_use",
+            "value": 6821,
             "unit": "MiB"
           }
         ]
