@@ -1,5 +1,5 @@
 {
-  "lastUpdate": 1798743942273,
+  "lastUpdate": 1798745650319,
   "repoUrl": "https://github.com/UniMath/agda-unimath",
   "entries": {
     "Benchmark": [
@@ -19039,6 +19039,40 @@
           {
             "name": "total_memory_in_use",
             "value": 6821,
+            "unit": "MiB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "malarbol+git@gmail.com",
+            "name": "malarbol",
+            "username": "malarbol"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "040bbfb63b59f84cdb1e13bd46c54d712a299876",
+          "message": "Linear interpolation on proper closed real intervals (#1972)\n\nThis PR introduces the concept of _linear interpolation_ w.r.t. to a\nproper closed interval of real numbers `[a, b]`, as the map\n```text\n  t ↦ (b - a) * t + a\n```\nand its inverse \n```text\n  x ↦ (x - a)/(b - a)\n```\n\nThis is essentially a refactoring of the content of\n[uniform-homeomorphism-unit-interval-proper-closed-interval-real-numbers](https://unimath.github.io/agda-unimath/real-numbers.uniform-homeomorphism-unit-interval-proper-closed-interval-real-numbers.html)\n(credits to @lowasser) to give a proper name to the uniform\nhomeomorphism considered there.",
+          "timestamp": "2026-12-31T19:28:14Z",
+          "tree_id": "f8a190841e0f61ba47366125799692c3bfa8b9f6",
+          "url": "https://github.com/UniMath/agda-unimath/commit/040bbfb63b59f84cdb1e13bd46c54d712a299876"
+        },
+        "date": 1798745650315,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total",
+            "value": 325890,
+            "unit": "ms"
+          },
+          {
+            "name": "total_memory_in_use",
+            "value": 6679,
             "unit": "MiB"
           }
         ]
