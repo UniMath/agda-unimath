@@ -1082,3 +1082,110 @@ module _
         ( cocone-metric-space-colimit-sequential-diagram-isometry-Metric-Space
           ( Y)))
 ```
+
+### The universal property of the colimit metric space
+
+For any metric space `X`, precomposing the colimit cocone under `(M , f)` by an
+isometry `M∞ → X` defines an equivalence between the type of isometries `M∞ → X`
+and the type of cocones under `(M , f)` with codomain `X`.
+
+```agda
+module _
+  {l1 l2 l3 l4 : Level}
+  (M : sequential-diagram-isometry-Metric-Space l1 l2)
+  (X : Metric-Space l3 l4)
+  where
+
+  cocone-isometry-colimit-sequential-diagram-isometry-Metric-Space :
+    isometry-Metric-Space
+      ( metric-space-colimit-sequential-diagram-isometry-Metric-Space M)
+      ( X) →
+    cocone-sequential-diagram-isometry-Metric-Space M X
+  pr1 (cocone-isometry-colimit-sequential-diagram-isometry-Metric-Space g) n =
+    comp-isometry-Metric-Space
+      ( seq-metric-space-sequential-diagram-isometry-Metric-Space M n)
+      ( metric-space-colimit-sequential-diagram-isometry-Metric-Space M)
+      ( X)
+      ( g)
+      ( seq-isometry-metric-space-colimit-sequential-diagram-isometry-Metric-Space
+        ( M)
+        ( n))
+  pr2 (cocone-isometry-colimit-sequential-diagram-isometry-Metric-Space g) n x =
+    ap
+      ( map-isometry-Metric-Space
+        ( metric-space-colimit-sequential-diagram-isometry-Metric-Space M)
+        ( X)
+        ( g))
+      ( is-coherent-seq-isometry-metric-space-colimit-sequential-diagram-isometry-Metric-Space
+        ( M)
+        ( n)
+        ( x))
+
+  abstract
+    is-section-isometry-exten-cocone-colimit-sequential-diagram-isometry-Metric-Space :
+      cocone-isometry-colimit-sequential-diagram-isometry-Metric-Space ∘
+      isometry-exten-cocone-metric-space-colimit-sequential-diagram-isometry-Metric-Space
+        ( M)
+        ( X) ~
+      id
+    is-section-isometry-exten-cocone-colimit-sequential-diagram-isometry-Metric-Space
+      C =
+      eq-type-subtype
+        ( is-coherent-seq-map-prop-cocone-sequential-diagram-isometry-Metric-Space
+          ( M)
+          ( X))
+        ( eq-htpy
+          ( λ n →
+            eq-htpy-map-isometry-Metric-Space
+              ( seq-metric-space-sequential-diagram-isometry-Metric-Space M n)
+              ( X)
+              ( λ x →
+                is-extension-exten-isometry-metric-quotient-Pseudometric-Space
+                  ( pseudometric-space-colimit-sequential-diagram-isometry-Metric-Space
+                    ( M))
+                  ( X)
+                  ( isometry-exten-cocone-pseudometric-space-colimit-sequential-diagram-isometry-Metric-Space
+                    ( M)
+                    ( X)
+                    ( C))
+                  ( n , x))))
+
+    is-retraction-isometry-exten-cocone-colimit-sequential-diagram-isometry-Metric-Space :
+      isometry-exten-cocone-metric-space-colimit-sequential-diagram-isometry-Metric-Space
+        ( M)
+        ( X) ∘
+      cocone-isometry-colimit-sequential-diagram-isometry-Metric-Space ~
+      id
+    is-retraction-isometry-exten-cocone-colimit-sequential-diagram-isometry-Metric-Space
+      g =
+      is-injective-is-equiv
+        ( is-equiv-precomp-isometry-metric-quotient-Pseudometric-Space
+          ( pseudometric-space-colimit-sequential-diagram-isometry-Metric-Space
+            ( M))
+          ( X))
+        ( eq-htpy-map-isometry-Pseudometric-Space
+          ( pseudometric-space-colimit-sequential-diagram-isometry-Metric-Space
+            ( M))
+          ( pseudometric-Metric-Space X)
+          ( _)
+          ( _)
+          ( is-extension-exten-isometry-metric-quotient-Pseudometric-Space
+            ( pseudometric-space-colimit-sequential-diagram-isometry-Metric-Space
+              ( M))
+            ( X)
+            ( isometry-exten-cocone-pseudometric-space-colimit-sequential-diagram-isometry-Metric-Space
+              ( M)
+              ( X)
+              ( cocone-isometry-colimit-sequential-diagram-isometry-Metric-Space
+                ( g)))))
+
+  is-equiv-cocone-isometry-colimit-sequential-diagram-isometry-Metric-Space :
+    is-equiv cocone-isometry-colimit-sequential-diagram-isometry-Metric-Space
+  is-equiv-cocone-isometry-colimit-sequential-diagram-isometry-Metric-Space =
+    is-equiv-is-invertible
+      ( isometry-exten-cocone-metric-space-colimit-sequential-diagram-isometry-Metric-Space
+        ( M)
+        ( X))
+      ( is-section-isometry-exten-cocone-colimit-sequential-diagram-isometry-Metric-Space)
+      ( is-retraction-isometry-exten-cocone-colimit-sequential-diagram-isometry-Metric-Space)
+```
