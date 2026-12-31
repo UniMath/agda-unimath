@@ -53,7 +53,9 @@
   // File type specific
   "files.associations": {
     "*.lock": "json",
-    "*.bib": "bibtex"
+    "*.bib": "bibtex",
+    ".codespellrc": "ini",
+    "latex-macros.txt": "tex"
   },
 
   "[agda]": {
@@ -84,7 +86,7 @@
     "gitlens.codeLens.scopes": ["document"]
   },
 
-  "[literate agda markdown]": {
+  "[lagda-markdown]": {
     "editor.rulers": [80],
     "editor.quickSuggestions": {
       "other": "on"
