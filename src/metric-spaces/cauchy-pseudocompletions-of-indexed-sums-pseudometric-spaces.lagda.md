@@ -478,104 +478,21 @@ module _
   (P : type-Set A → Pseudometric-Space lp lp')
   where abstract
 
-  map-neighborhood-fiber-eq-base-indexed-sum-cauchy-pseudocompletion-Pseudometric-Space :
-    (x y : type-Set A) →
-    (u : cauchy-approximation-Pseudometric-Space (P x))
-    (v : cauchy-approximation-Pseudometric-Space (P y))
-    (e : x ＝ y) →
-    (d ε δ : ℚ⁺) →
-    neighborhood-Pseudometric-Space
-      ( P y)
-      ( ε +ℚ⁺ δ +ℚ⁺ d)
-      ( tr
-        ( type-Pseudometric-Space ∘ P)
-        ( e)
-        ( map-cauchy-approximation-Pseudometric-Space
-          ( P x)
-          ( u)
-        ( ε)))
-      ( map-cauchy-approximation-Pseudometric-Space
-        ( P y)
-        ( v)
-        ( δ)) →
-    neighborhood-Pseudometric-Space
-      ( P y)
-      ( ε +ℚ⁺ δ +ℚ⁺ d)
-      ( map-cauchy-approximation-Pseudometric-Space
-        ( P y)
-        ( tr
-          ( cauchy-approximation-Pseudometric-Space ∘ P)
-          ( e)
-          ( u))
-        ( ε))
-      ( map-cauchy-approximation-Pseudometric-Space
-        ( P y)
-        ( v)
-        ( δ))
-  map-neighborhood-fiber-eq-base-indexed-sum-cauchy-pseudocompletion-Pseudometric-Space
-    x .x u v refl d ε δ N = N
-
   is-expansive-map-indexed-sum-cauchy-pseudocompletion-Pseudometric-Space :
     is-expansive-map-Pseudometric-Space
       ( indexed-sum-cauchy-pseudocompletion-Pseudometric-Space A P)
       ( cauchy-pseudocompletion-indexed-sum-Pseudometric-Space A P)
       ( map-indexed-sum-cauchy-pseudocompletion-Pseudometric-Space A P)
   is-expansive-map-indexed-sum-cauchy-pseudocompletion-Pseudometric-Space
-    d (x , u) (y , v) Nuv = (x=y , neighborhood-fiber-x=y)
-    where
-
-    x=y : x ＝ y
-    x=y = pr1 (Nuv one-ℚ⁺ one-ℚ⁺)
-
-    neighborhood-fiber-x=y :
-      (ε δ : ℚ⁺) →
-      neighborhood-Pseudometric-Space
-        ( P y)
+    d (x , u) (y , v) Nuv with pr1 (Nuv one-ℚ⁺ one-ℚ⁺)
+  ... | refl =
+    ( refl ,
+      λ ε δ →
+      is-expansive-map-emb-fiber-indexed-sum-Pseudometric-Space A P x
         ( ε +ℚ⁺ δ +ℚ⁺ d)
-        ( map-cauchy-approximation-Pseudometric-Space
-          ( P y)
-          ( tr
-            ( cauchy-approximation-Pseudometric-Space ∘ P)
-            ( x=y)
-            ( u))
-          ( ε))
-        ( map-cauchy-approximation-Pseudometric-Space
-          ( P y)
-          ( v)
-          ( δ))
-    neighborhood-fiber-x=y ε δ =
-      map-neighborhood-fiber-eq-base-indexed-sum-cauchy-pseudocompletion-Pseudometric-Space
-        ( x)
-        ( y)
-        ( u)
-        ( v)
-        ( x=y)
-        ( d)
-        ( ε)
-        ( δ)
-        ( tr
-          ( λ e →
-            neighborhood-Pseudometric-Space
-              ( P y)
-              ( ε +ℚ⁺ δ +ℚ⁺ d)
-              ( tr
-                ( type-Pseudometric-Space ∘ P)
-                ( e)
-                ( map-cauchy-approximation-Pseudometric-Space
-                  ( P x)
-                  ( u)
-                  ( ε)))
-              ( map-cauchy-approximation-Pseudometric-Space
-                ( P y)
-                ( v)
-                ( δ)))
-          ( has-uip-is-set
-            ( is-set-type-Set A)
-            ( x)
-            ( y)
-            ( pr1 (Nuv ε δ))
-            ( x=y))
-          ( pr2 (Nuv ε δ)))
+        ( map-cauchy-approximation-Pseudometric-Space (P x) u ε)
+        ( map-cauchy-approximation-Pseudometric-Space (P x) v δ)
+        ( Nuv ε δ))
 ```
 
 ### The mapping from Cauchy approximations in fibers to Cauchy approximations in the indexed sum is an isometry
