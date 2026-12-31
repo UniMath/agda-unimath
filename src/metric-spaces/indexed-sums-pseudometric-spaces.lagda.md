@@ -43,7 +43,7 @@ open import metric-spaces.triangular-rational-neighborhood-relations
 
 The
 {{#concept "indexed sum" Disambiguation="of a type family of pseudometric spaces" Agda=indexed-sum-Pseudometric-Space}}
-of a family `P` of [psudometric spaces](metric-spaces.pseudometric-spaces.md)
+of a family `P` of [pseudometric spaces](metric-spaces.pseudometric-spaces.md)
 over a [set](foundation.sets.md) `A` is the pseudometric space with underlying
 type `Σ A P` and the
 [neighborhood relation](metric-spaces.rational-neighborhood-relations.md)
@@ -191,7 +191,7 @@ module _
 
 ## Properties
 
-### Neighbors in the indexed same have equal base point
+### Neighbors in the indexed sum have equal base point
 
 ```agda
 module _
@@ -243,7 +243,7 @@ module _
       is-isometry-map-fiber-eq-base-indexed-sum-Pseudometric-Space x=y)
 ```
 
-### Composition of identiy-induced isometries between fibers
+### Composition of identity-induced isometries between fibers
 
 ```agda
 module _
@@ -291,7 +291,7 @@ module _
   neighborhood-fiber-neighborhood-indexed-sum-Pseudometric-Space = pr2 Nxy
 ```
 
-### For any `x : A` the emebedding `P x → Σ A P` is an isometry
+### For any `x : A` the embedding `P x → Σ A P` is an isometry
 
 ```agda
 module _

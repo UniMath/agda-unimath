@@ -38,7 +38,7 @@ open import metric-spaces.short-maps-pseudometric-spaces
 
 ## Idea
 
-Given a family of [peudometric spaces](metric-spaces.pseudometric-spaces.md)
+Given a family of [pseudometric spaces](metric-spaces.pseudometric-spaces.md)
 `P : A → Pseudometric-Space` indexed by a [set](foundation-core.sets.md) `A`,
 all
 [Cauchy approximations](metric-spaces.cauchy-approximations-pseudometric-spaces.md)
@@ -315,7 +315,7 @@ module _
         ( u))
 ```
 
-### The type of Cauchy approximations in an indexed sum is equivalent to the type of Cauchy approximmations in some fiber
+### The type of Cauchy approximations in an indexed sum is equivalent to the type of Cauchy approximations in some fiber
 
 ```agda
 module _
