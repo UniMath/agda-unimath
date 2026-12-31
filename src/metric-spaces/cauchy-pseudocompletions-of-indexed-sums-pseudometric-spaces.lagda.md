@@ -185,33 +185,16 @@ In particular, taking `δ = 1`, `∀ (ε : ℚ⁺) → aε = a₁`, and we can
 This map is a Cauchy approximation in `P a₁` and is the _induced_ Cauchy
 approximation in the fiber.
 
-To prove the Cauchy property, we need to find neighborhoods in `P a₁`:
+To prove the Cauchy property, note that `u ε = (a₁ , v ε)` for any `ε : ℚ⁺`, by
+the characterization of equality in dependent pair types. Since `u` is Cauchy,
+this gives neighborhoods in `Σ A P`:
 
 ```text
-  N₁ (ε + δ) (tr (aε = a₁) Pε) (tr (aδ = a₁) Pδ)
+  N (ε + δ) (a₁ , v ε) (a₁ , v δ)
 ```
 
-On the other hand, since `u` is Cauchy, for any `(ε δ : ℚ⁺)` there's a proof of
-neighborhood in `P aδ`:
-
-```text
-  N (ε + δ) (tr (aε = aδ) Pε) (Pδ)
-```
-
-so applying the isometry `tr (aδ = a₁) : P aδ → P a₁` gives a neighborhood in
-`P a₁`:
-
-```text
-  N₁ (ε + δ) (tr (aδ = a₁) ∘ tr (aε = aδ) Pε) (tr (aδ = a₁) Pδ)
-```
-
-Finally, by composition of transport and since `A` is a set:
-
-```text
-  tr (aδ = a₁) ∘ tr (aε = aδ) ~ tr ((aε = aδ) ∙ (aδ = a₁)) ~ tr (aε = a₁)
-```
-
-which completes the proof.
+and since the embedding `P a₁ → Σ A P` is an isometry, `v ε` and `v δ` are
+`(ε + δ)`-neighbors in `P a₁`, which completes the proof.
 
 ```agda
 module _
