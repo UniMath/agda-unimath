@@ -24,6 +24,7 @@ open import foundation.homotopies
 open import foundation.identity-types
 open import foundation.propositions
 open import foundation.sections
+open import foundation.surjective-maps
 open import foundation.transport-along-identifications
 open import foundation.universe-levels
 
