@@ -9,6 +9,11 @@ _build/
 agdaFiles
 src/**/*.html
 
+### Agda-mode telemetry ###
+*.db
+*.db-shm
+*.db-wal
+
 ### Emacs ###
 # -*- mode: gitignore; -*-
 *~

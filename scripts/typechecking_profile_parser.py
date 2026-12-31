@@ -72,11 +72,15 @@ def read_existing_csv_to_dict(csv_path, commit_hash):
     try:
         # Attempt to open the file, which will fail if the file doesn't exist
         with open(csv_path, mode='r', newline='') as csvfile:
-            reader = csv.DictReader(csvfile)
+            reader = csv.DictReader(csvfile, strict=True)
+            if not reader.fieldnames or reader.fieldnames[:2] != ['name', 'unit']:
+                raise ValueError('Invalid benchmark CSV header')
             # Update fieldnames with those found in the existing CSV, plus the new commit hash if necessary
             fieldnames = reader.fieldnames + \
                 [commit_hash] if commit_hash not in reader.fieldnames else reader.fieldnames
             for row in reader:
+                if row['name'] in data_dict or None in row or None in row.values():
+                    raise ValueError('Invalid benchmark CSV row')
                 data_dict[row['name']] = row
     except FileNotFoundError:
         # File doesn't exist, proceed without modifying data_dict or fieldnames
@@ -106,7 +110,7 @@ def write_csv_from_dict(csv_path, data_dict, fieldnames, commit_hash):
             return (False, False, 0)
         else:
             # If the unit is `ms`, sort based on capitalization, then on newest benchmark
-            return (True, item['name'][0].islower(), 0 if commit_hash not in item.keys() else -item[commit_hash])
+            return (True, item['name'][0].islower(), -int(item.get(commit_hash) or 0))
 
     with open(csv_path, mode='w', newline='') as csvfile:
         writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
@@ -142,6 +146,8 @@ if __name__ == '__main__':
     # Use the provided command-line arguments
     benchmarks = parse_benchmark_results(args.input_times_path)
     memory_stats = parse_memory_profiling_data(args.input_memory_path)
+    if 'Total' not in benchmarks or 'total_memory_in_use' not in memory_stats:
+        raise ValueError('Missing typechecking time or memory usage')
 
     save_github_action_benchmark_json(args.output_json_path, benchmarks, memory_stats, [
                                       'Total',], ['total_memory_in_use',])
