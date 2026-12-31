@@ -12,6 +12,8 @@ module real-numbers.totally-bounded-proper-closed-intervals-real-numbers where
 open import foundation.dependent-pair-types
 open import foundation.universe-levels
 
+open import metric-spaces.closed-subsets-metric-spaces
+open import metric-spaces.compact-metric-spaces
 open import metric-spaces.totally-bounded-metric-spaces
 
 open import real-numbers.cauchy-completeness-dedekind-real-numbers
