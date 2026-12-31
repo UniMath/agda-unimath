@@ -140,74 +140,27 @@ module _
     zero-ℕ = H
   seq-is-equiv-is-equiv-zero-colimit-sequential-diagram-isometry-Metric-Space
     (succ-ℕ n) =
-    is-equiv-is-section-isometry-Metric-Space
-      ( seq-metric-space-sequential-diagram-isometry-Metric-Space M (succ-ℕ n))
-      ( metric-space-colimit-sequential-diagram-isometry-Metric-Space M)
-      ( seq-isometry-metric-space-colimit-sequential-diagram-isometry-Metric-Space
-        ( M)
-        ( succ-ℕ n))
-      ( ϕ∞ⁿ⁺¹)
-      ( lemma-htpy-ϕ∞ⁿ⁺¹)
-      where
-
-      is-equiv-ϕ∞ⁿ :
-        is-equiv
-          ( seq-map-metric-space-colimit-sequential-diagram-isometry-Metric-Space
-            ( M)
-            ( n))
-      is-equiv-ϕ∞ⁿ =
-        seq-is-equiv-is-equiv-zero-colimit-sequential-diagram-isometry-Metric-Space
-          ( n)
-
-      ϕ∞ⁿ :
-        isometry-Metric-Space
-          ( metric-space-colimit-sequential-diagram-isometry-Metric-Space M)
-          ( seq-metric-space-sequential-diagram-isometry-Metric-Space M n)
-      ϕ∞ⁿ =
-        isometry-inv-is-equiv-isometry-Metric-Space
-          ( seq-metric-space-sequential-diagram-isometry-Metric-Space M n)
-          ( metric-space-colimit-sequential-diagram-isometry-Metric-Space M)
-          ( seq-isometry-metric-space-colimit-sequential-diagram-isometry-Metric-Space
-            ( M)
-            ( n))
-          ( is-equiv-ϕ∞ⁿ)
-
-      ϕ∞ⁿ⁺¹ :
-        isometry-Metric-Space
-          ( metric-space-colimit-sequential-diagram-isometry-Metric-Space M)
-          ( seq-metric-space-sequential-diagram-isometry-Metric-Space
-            ( M)
-            ( succ-ℕ n))
-      ϕ∞ⁿ⁺¹ =
-        comp-isometry-Metric-Space
-          ( metric-space-colimit-sequential-diagram-isometry-Metric-Space M)
-          ( seq-metric-space-sequential-diagram-isometry-Metric-Space M n)
-          ( seq-metric-space-sequential-diagram-isometry-Metric-Space
-            ( M)
-            ( succ-ℕ n))
-          ( seq-isometry-sequential-diagram-isometry-Metric-Space M n)
-          ( ϕ∞ⁿ)
-
-      lemma-htpy-ϕ∞ⁿ⁺¹ :
+    is-equiv-is-emb-is-surjective
+      ( is-surjective-right-map-triangle
         ( seq-map-metric-space-colimit-sequential-diagram-isometry-Metric-Space
           ( M)
-          ( succ-ℕ n)) ∘
-        ( map-isometry-Metric-Space
-          ( metric-space-colimit-sequential-diagram-isometry-Metric-Space M)
-          ( seq-metric-space-sequential-diagram-isometry-Metric-Space
-            ( M)
-            ( succ-ℕ n))
-          ( ϕ∞ⁿ⁺¹)) ~
-        ( id)
-      lemma-htpy-ϕ∞ⁿ⁺¹ x =
-        inv
-          ( is-coherent-seq-isometry-metric-space-colimit-sequential-diagram-isometry-Metric-Space
-            ( M)
-            ( n)
-            ( _)) ∙
-        is-section-map-inv-is-equiv
-          ( is-equiv-ϕ∞ⁿ)
-          ( x)
+          ( n))
+        ( seq-map-metric-space-colimit-sequential-diagram-isometry-Metric-Space
+          ( M)
+          ( succ-ℕ n))
+        ( seq-map-isometry-sequential-diagram-isometry-Metric-Space M n)
+        ( is-coherent-seq-isometry-metric-space-colimit-sequential-diagram-isometry-Metric-Space
+          ( M)
+          ( n))
+        ( is-surjective-is-equiv
+          ( seq-is-equiv-is-equiv-zero-colimit-sequential-diagram-isometry-Metric-Space
+            ( n))))
+      ( is-emb-map-isometry-Metric-Space
+        ( seq-metric-space-sequential-diagram-isometry-Metric-Space M (succ-ℕ n))
+        ( metric-space-colimit-sequential-diagram-isometry-Metric-Space M)
+        ( seq-isometry-metric-space-colimit-sequential-diagram-isometry-Metric-Space
+          ( M)
+          ( succ-ℕ n)))
 ```
 
 ### If the map `ϕ₀∞` is an equivalence, then all the `fᵢ`s are
