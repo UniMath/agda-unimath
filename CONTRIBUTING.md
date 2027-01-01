@@ -3,21 +3,22 @@
 We employ several tools to maintain our library. This guide will walk you
 through their usage and help ensure your contributions meet our standards.
 
-## The `make pre-commit` tool
+## The `make pre-commit` command
 
-The `make pre-commit` tool checks library conventions and performs basic tasks.
-Our installation instructions for the `make pre-commit` tool can be found
-[here](HOWTO-INSTALL.md#contributor-setup).
-
-Before you run the tool, ensure that your files are properly tracked by git by
-staging any relevant file additions or deletions. This is what the commands
+The `make pre-commit` command checks library conventions and performs basic
+formatting tasks. Our installation instructions for the `make pre-commit` tool
+can be found [here](HOWTO-INSTALL.md#contributor-setup). Before you run the
+tool, ensure that your files are properly tracked by git by staging any relevant
+file additions or deletions. This is what the commands
 `git add <path-to-new-file>` and `git add <path-to-deleted-file>` do
 respectively.
 
-The `make pre-commit` tool can generate errors during the first run while
+The `make pre-commit` command can generate errors during the first run while
 correcting some of them automatically. If all goes well, the second run should
 pass all checks and initiate the verification of the entire library via
 `make check`.
+
+To run just the library convention checks, you may use `make pre-commit-hooks`.
 
 Below is a summary of the tasks this tool performs:
 
@@ -97,7 +98,7 @@ Below is a summary of the tasks this tool performs:
 you add or delete files, they must be staged for these hooks to take these
 changes into consideration. This gives you finer control over your commits. For
 instance, if a file is not ready to be committed, you can still use the
-pre-commit tool and just not stage that file.
+`make pre-commit` command and just not stage that file.
 
 <!--
 - **Python scripts formatting**: Performs `autopep8` formatting on Python
@@ -115,13 +116,13 @@ pre-commit tool and just not stage that file.
   [`references.bib`](https://github.com/UniMath/agda-unimath/blob/master/references.bib)
   file using [`bibtex-tidy`](https://github.com/FlamingTempura/bibtex-tidy).
 
-## The `make website` tool
+## The `make website` command
 
-After you complete the `make pre-commit` process, you can run `make website` to
-verify that the current changes will not interfere with the website's
-compilation. This tool starts by running `make check` and then builds the
-website, reporting any broken internal links that may prevent the website build
-from completing.
+After you complete the `make pre-commit` process, you may optionally run
+`make website` to verify that the current changes will not interfere with the
+website's compilation. This command starts by running `make check` and then
+builds the website, reporting any broken internal links that may prevent the
+website build from completing.
 
 Installation instructions for the `make website` tool can be found
 [here](HOWTO-INSTALL.md#contributor-setup).

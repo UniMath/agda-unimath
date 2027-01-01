@@ -56,6 +56,9 @@ else
 	AGDA_MIN_HEAP ?= 4G
 endif
 
+# Multithreading is currently disabled due to an upstream issue with Agda 2.9.0
+# which causes this to be slower than singlethreaded typechecking.
+# https://github.com/agda/agda/issues/8354
 AGDARTS := +RTS -H$(AGDA_MIN_HEAP) -M16G -RTS
 AGDAFILES := $(shell find $(SOURCE_DIR) -name temp -prune -o -type f \( -name "*.lagda.md" -not -name "everything.lagda.md" \) -print)
 
@@ -71,6 +74,7 @@ AGDAHTMLFLAGS ?= --html --html-highlight=auto --html-dir=$(MDBOOK_SRC) --css=$(W
 AGDAPROFILEFLAGS ?= --profile=modules +RTS -s -RTS
 AGDA ?= agda $(AGDARTS)
 TIME ?= time
+HOOK_ARGS ?= run --all-files
 
 .PHONY: agdaFiles
 agdaFiles:
@@ -208,12 +212,22 @@ clean-website:
 clean: clean-website
 	@rm -Rf ./$(AGDA_BUILD)/ ./$(TEMP_DIR)/ ./$(SOURCE_DIR)/everything.lagda.md ./$(SCRIPTS_DIR)/__pycache__
 
+.PHONY: pre-commit-hooks
+pre-commit-hooks:
+	@if command -v prek >/dev/null; then \
+		prek $(HOOK_ARGS); \
+	elif command -v pre-commit >/dev/null; then \
+		pre-commit $(HOOK_ARGS); \
+	else \
+		echo "Install prek or pre-commit to run the quality check hooks." >&2; \
+		exit 1; \
+	fi
+
 .PHONY: pre-commit
-pre-commit:
-	@pre-commit run --all-files
+pre-commit: pre-commit-hooks
 	@echo
 	@echo Typechecking library
-	@make check
+	@$(MAKE) check
 
 # Keep versions in sync with .github/workflows/pages.yaml
 install-website-dev:

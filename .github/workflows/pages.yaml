@@ -43,7 +43,7 @@ jobs:
       PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     strategy:
       matrix:
-        agda: ['2.8.0']
+        agda: ['2.9.0']
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -63,8 +63,8 @@ jobs:
           # We need the entire history for contributor information
           fetch-depth: 0
 
-      - name: Setup Agda ${{ matrix.agda }} (prebuilt)
-        uses: ./repo/.github/actions/setup-agda
+      - name: Setup Agda ${{ matrix.agda }}
+        uses: agda/agda-setup-action@v1
         with:
           agda-version: ${{ matrix.agda }}
 
@@ -116,20 +116,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y graphviz libgvplugin-neato-layout8
 
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.10'
-          check-latest: true
-          cache: 'pip'
-
-      - run: python3 -m pip install -r repo/scripts/requirements.txt
+          cache-dependency-glob: repo/scripts/requirements.txt
 
       - name: Generate book
+        working-directory: repo
         env:
           MDBOOK_PREPROCESSOR__GIT_METADATA__ENABLE: 'true'
-        run: |
-          cd repo
-          make website
+        run: uv run --with-requirements scripts/requirements.txt make website
 
       - name: Wait for benchmarking to finish
         if: needs.changes.outputs.benchmark == 'true'

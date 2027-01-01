@@ -2,8 +2,8 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "quality-test",
-      "detail": "Run GitHub tests",
+      "label": "quality-check",
+      "detail": "Run library quality checks",
       "problemMatcher": [],
       "group": {
         "kind": "test",
@@ -44,8 +44,8 @@
       "label": "pre-commit",
       "detail": "Check and fix code conventions",
       "type": "shell",
-      "command": "pre-commit",
-      "args": ["run", "--all-files"],
+      "command": "make",
+      "args": ["pre-commit-hooks"],
       "problemMatcher": [],
       "hide": true,
       "presentation": {

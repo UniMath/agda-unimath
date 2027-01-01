@@ -2,7 +2,7 @@
   description = "agda-unimath";
 
   inputs = {
-    # Unstable has Agda 2.8.0
+    agda.url = "github:agda/agda/v2.9.0";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
     # Nixpkgs with tested versions of mdbook crates;
@@ -15,17 +15,19 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-mdbook, flake-utils, mdbook-catppuccin }:
+  outputs = { self, agda, nixpkgs, nixpkgs-mdbook, flake-utils, mdbook-catppuccin }:
     flake-utils.lib.eachDefaultSystem
       (system:
         let
           pkgs = nixpkgs.legacyPackages."${system}";
+          agdaPackages = pkgs.agdaPackages.override {
+            Agda = agda.packages.${system}.base;
+          };
           pkgs-mdbook = nixpkgs-mdbook.legacyPackages."${system}";
           # We aim to support Python 3.10 as long as Ubuntu 22.24 has LTS,
           # since it ships with that version
           python = pkgs.python310.withPackages (p: with p; [
             # Keep in sync with scripts/requirements.txt
-            # pre-commit <- not installed as a Python package but as a binary below
             pybtex
             tomli
             graphviz
@@ -66,7 +68,7 @@
           };
         in
         {
-          packages.agda-unimath = pkgs.agdaPackages.callPackage agda-unimath-package { };
+          packages.agda-unimath = agdaPackages.callPackage agda-unimath-package { };
           packages.default = self.packages."${system}".agda-unimath;
 
           devShells.default = pkgs.mkShell {
@@ -80,7 +82,7 @@
               # maintenance scripts
               python
               # pre-commit checks
-              pre-commit
+              (pkgs.prek or pre-commit)
               pkgs.nodejs
             ] ++ (with pkgs-mdbook; [
               # working on the website
