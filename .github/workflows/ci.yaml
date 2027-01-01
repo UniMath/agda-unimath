@@ -25,25 +25,38 @@ concurrency:
 jobs:
   typecheck:
     if:
-      ${{ github.event_name == 'workflow_dispatch' || github.event_name ==
-      'push' || (github.event_name == 'pull_request' &&
-      github.event.pull_request.draft == false) }}
+      github.event_name == 'workflow_dispatch' ||
+      !github.event.pull_request.draft
     runs-on: ubuntu-latest
     strategy:
       matrix:
         agda: ['2.9.0']
     steps:
-      - name: Checkout our repository
+      - &checkout
+        name: Checkout our repository
         uses: actions/checkout@v7
         with:
           path: repo
+          fetch-depth: 2
+
+      - &changes
+        name: Check changed files
+        if: github.event_name == 'pull_request'
+        id: changes
+        uses: dorny/paths-filter@v4
+        with:
+          working-directory: repo
+          token: ''
+          filters: .github/filters.yaml
 
       - name: Setup Agda ${{ matrix.agda }}
+        if: &typecheck steps.changes.outputs.typecheck != 'false'
         uses: agda/agda-setup-action@v1
         with:
           agda-version: ${{ matrix.agda }}
 
       - uses: actions/cache/restore@v6
+        if: *typecheck
         id: cache-agda-formalization
         name: Restore Agda formalization cache
         with:
@@ -56,43 +69,47 @@ jobs:
             ${{ runner.os }}-check-refs/heads/master-${{ matrix.agda }}-
 
       - name: Typecheck library
+        if: *typecheck
         run: |
           cd repo
           agda --version
           make check
 
       - name: Save Agda build cache
+        if: *typecheck
         uses: actions/cache/save@v6
         with:
           path: repo/_build
           key: '${{ steps.cache-agda-formalization.outputs.cache-primary-key }}'
 
-  # We're only running the linkcheck renderer, so we don't need to install
-  # any other packages; that gives a warning during building, but doesn't
-  # fail the build.
+  # We're only running the linkcheck renderer, so we don't need to install any
+  # other packages; that gives a warning during build, but doesn't fail it.
   link-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-        with:
-          path: repo
+      - *checkout
+      - *changes
 
       - uses: peaceiris/actions-mdbook@v2
+        if: &links steps.changes.outputs.links != 'false'
         with:
           mdbook-version: '0.4.34'
 
       - uses: baptiste0928/cargo-install@v3
+        if: *links
         with:
           crate: mdbook-linkcheck
           version: '0.7.7'
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: *links
         with:
           python-version: '3.10'
           cache-dependency-glob: repo/scripts/requirements.txt
 
       # Tell mdbook to use only the linkcheck backend
       - name: Check website links and bibtex references
+        if: *links
         working-directory: repo
         env:
           MDBOOK_OUTPUT: '{"linkcheck":{}}'
