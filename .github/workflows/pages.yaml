@@ -8,42 +8,52 @@ on:
         required: true
         default: master
 
-  push:
+  workflow_run:
+    workflows:
+      - Clean build and profiling of library
     branches:
       - master
+    types:
+      - completed
 
-# Cancel previous runs of the same branch
 concurrency:
-  group: '${{ github.workflow }}-${{ github.head_ref || github.run_id }}'
-  cancel-in-progress: true
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   website:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-26.04
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     strategy:
       matrix:
-        agda: ['2.8.0']
+        agda: ['2.9.0']
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
     permissions:
+      contents: read
       pages: write # to deploy to Pages
       id-token: write # to verify the deployment originates from an appropriate source
     steps:
       - name: Checkout our repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: repo
+          ref: ${{ github.event.workflow_run.head_sha || inputs.ref }}
           # We need the entire history for contributor information
           fetch-depth: 0
 
-      - name: Setup Agda ${{ matrix.agda }} (prebuilt)
-        uses: ./repo/.github/actions/setup-agda
+      - name: Setup Agda ${{ matrix.agda }}
+        uses: agda/agda-setup-action@v1
         with:
           agda-version: ${{ matrix.agda }}
 
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         id: cache-agda-formalization
         name: Restore Agda formalization cache
         with:
@@ -91,7 +101,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y graphviz libgvplugin-neato-layout8
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.10'
           check-latest: true
@@ -106,23 +116,25 @@ jobs:
           cd repo
           make website
 
+      - name: Include benchmark history
+        working-directory: repo/book/html/benchmarks
+        run: |
+          git show origin/benchmark-history:data.json > data.json
+          git show origin/benchmark-history:data.csv > data.csv
+          printf 'window.BENCHMARK_DATA = ' > data.js
+          cat data.json >> data.js
+
       - name: Setup Pages
-        uses: actions/configure-pages@v5
-        if: >-
-          github.ref == 'refs/heads/master' || github.event_name ==
-          'workflow_dispatch'
+        uses: actions/configure-pages@v6
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        if: >-
-          github.ref == 'refs/heads/master' || github.event_name ==
-          'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: repo/book/html
 
       - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         id: deployment
-        if: >-
-          github.ref == 'refs/heads/master' || github.event_name ==
-          'workflow_dispatch'
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
