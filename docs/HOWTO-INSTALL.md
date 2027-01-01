@@ -16,28 +16,33 @@ will help you on your way right away:
 
 ### Setup for contributors
 
-In order to contribute to the agda-unimath library you will additionally need:
+In order to contribute to the agda-unimath library you will additionally need
+the following. Check the links for relevant installation instructions.
 
-1. `git`
-2. `make`
-3. `python` version 3.10 or newer
+1. [`git`](https://git-scm.com/)
+2. [`make`](https://www.gnu.org/software/make/)
+3. [`python`](https://www.python.org/) version 3.10 or newer
 4. [`prek`](https://prek.j178.dev/) or [`pre-commit`](https://pre-commit.com/)
    to [run the hooks](#pre-commit-hooks), which are used for library quality
    checks. The `prek` tool is preferred as it is a faster alternative to
    pre-commit.
-5. The Python libraries `pybtex`, `tomli`, and `graphviz` for the website.
-   Install them by running
+
+The following tools are also needed if you wish to
+[build the website locally](#build-website).
+
+1. The Python libraries `pybtex`, `tomli`, and `graphviz` for the website. You
+   can install them by running
    ```shell
    python3 -m pip install -r scripts/requirements.txt
    ```
-6. `rust` version 1.68 or newer
-7. `mdbook` version 4.34 or newer, along with the `catppuccin`, `katex`,
-   `linkcheck`, and `pagetoc` plugins. These can be installed by running the
-   command
+2. [`rust`](https://rust-lang.org/) version 1.68 or newer
+3. [`mdbook`](https://rust-lang.github.io/mdBook/) version 4.34 or newer, along
+   with the `catppuccin`, `katex`, `linkcheck`, and `pagetoc` plugins. These can
+   be installed by running the command
    ```shell
    make install-website-dev
    ```
-8. `graphviz` with the `sfdp` layout engine. On Ubuntu, install both `graphviz`
+4. `graphviz` with the `sfdp` layout engine. On Ubuntu, install both `graphviz`
    and `libgvplugin-neato-layout8`.
 
 All of these can also be installed in one go by using `nix`. In the section
