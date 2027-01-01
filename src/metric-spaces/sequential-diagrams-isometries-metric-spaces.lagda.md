@@ -121,7 +121,7 @@ module _
       ( seq-metric-space-sequential-diagram-isometry-Metric-Space M n)
       ( tot-metric-space-sequential-diagram-isometry-Metric-Space)
   seq-isometry-tot-metric-space-sequential-diagram-isometry-Metric-Space =
-    isometry-emb-fiber-indexed-Metric-Space
+    isometry-emb-fiber-indexed-sum-Metric-Space
       ( ℕ-Set)
       ( seq-metric-space-sequential-diagram-isometry-Metric-Space M)
 
