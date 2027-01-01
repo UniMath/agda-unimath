@@ -322,20 +322,9 @@ some rule violations in your commits, and for most violations they will also
 automatically apply the required changes.
 
 To utilize these hooks, if you did not install your environment using Nix, you
-will need to install [`prek`](https://prek.j178.dev/) or
-[`pre-commit`](https://pre-commit.com/), and the hooks' Python dependencies. The
+will need to install [`python`](https://www.python.org/), and
+[`prek`](https://prek.j178.dev/) or [`pre-commit`](https://pre-commit.com/). The
 `prek` tool is preferred as it is a faster alternative to `pre-commit`.
-
-First, make sure that you have the latest version of Python and pip installed on
-your computer; the hooks require Python 3.10 or newer. Then run the following
-command from the repository's main folder:
-
-```shell
-python3 -m pip install -r scripts/requirements.txt
-```
-
-Note that Python keeps the installed dependencies separate for different Python
-versions, so if you update Python, you need to re-run the above command.
 
 Now, before you submit a Pull Request (PR) next time, you can run our quality
 checks by staging your changes and executing the command `make pre-commit` from
