@@ -1,5 +1,5 @@
 {
-  "lastUpdate": 1798747440550,
+  "lastUpdate": 1798838399588,
   "repoUrl": "https://github.com/UniMath/agda-unimath",
   "entries": {
     "Benchmark": [
@@ -19175,6 +19175,40 @@
           {
             "name": "total_memory_in_use",
             "value": 6774,
+            "unit": "MiB"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "fredrbak@gmail.com",
+            "name": "Fredrik Bakke",
+            "username": "fredrik-bakke"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "3cad2028fed7e5f377dc3994c77ae2c764c477fb",
+          "message": "Prek support (#2038)\n\nConfigures the library to prefer the faster\n[`prek`](https://prek.j178.dev/) tool over `pre-commit`. Prek is a\ndrop-in replacement for pre-commit which is written for performance in\nRust, as opposed to pre-commit which is written in Python. I've already\nbeen using it for a bit on agda-synthetic-categories and it has been\nworking great so far.",
+          "timestamp": "2027-01-01T22:15:05+01:00",
+          "tree_id": "111c73899182f9d8540af9317a95d7c1c9d54eb0",
+          "url": "https://github.com/UniMath/agda-unimath/commit/3cad2028fed7e5f377dc3994c77ae2c764c477fb"
+        },
+        "date": 1798838399585,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Total",
+            "value": 270992,
+            "unit": "ms"
+          },
+          {
+            "name": "total_memory_in_use",
+            "value": 6607,
             "unit": "MiB"
           }
         ]
