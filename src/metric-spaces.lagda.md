@@ -82,6 +82,7 @@ open import metric-spaces.cauchy-approximations-pseudometric-spaces public
 open import metric-spaces.cauchy-filters-metric-spaces public
 open import metric-spaces.cauchy-filters-pseudometric-spaces public
 open import metric-spaces.cauchy-pseudocompletions-of-complete-metric-spaces public
+open import metric-spaces.cauchy-pseudocompletions-of-indexed-sums-pseudometric-spaces public
 open import metric-spaces.cauchy-pseudocompletions-of-metric-spaces public
 open import metric-spaces.cauchy-pseudocompletions-of-pseudometric-spaces public
 open import metric-spaces.cauchy-sequences-complete-metric-spaces public
@@ -120,12 +121,15 @@ open import metric-spaces.images-metric-spaces public
 open import metric-spaces.images-short-maps-metric-spaces public
 open import metric-spaces.images-uniformly-continuous-maps-metric-spaces public
 open import metric-spaces.indexed-sums-metric-spaces public
+open import metric-spaces.indexed-sums-pseudometric-spaces public
 open import metric-spaces.inhabited-totally-bounded-subspaces-metric-spaces public
 open import metric-spaces.interior-subsets-metric-spaces public
 open import metric-spaces.isometries-metric-spaces public
 open import metric-spaces.isometries-pseudometric-spaces public
 open import metric-spaces.limits-of-cauchy-approximations-metric-spaces public
 open import metric-spaces.limits-of-cauchy-approximations-pseudometric-spaces public
+open import metric-spaces.limits-of-cauchy-filters-metric-spaces public
+open import metric-spaces.limits-of-cauchy-filters-pseudometric-spaces public
 open import metric-spaces.limits-of-cauchy-sequences-metric-spaces public
 open import metric-spaces.limits-of-maps-metric-spaces public
 open import metric-spaces.limits-of-modulated-cauchy-sequences-metric-spaces public
@@ -168,6 +172,7 @@ open import metric-spaces.poset-of-rational-neighborhood-relations public
 open import metric-spaces.precategory-of-metric-spaces-and-isometries public
 open import metric-spaces.precategory-of-metric-spaces-and-maps public
 open import metric-spaces.precategory-of-metric-spaces-and-short-maps public
+open import metric-spaces.precomplete-isometries-pseudometric-spaces public
 open import metric-spaces.precomplete-short-maps-pseudometric-spaces public
 open import metric-spaces.preimages-rational-neighborhood-relations public
 open import metric-spaces.proper-rational-neighborhood-subtypes public

@@ -1,8 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1, user-scalable=yes" />
+    <meta
+      name="viewport"
+      content="width=device-width, minimum-scale=1.0, initial-scale=1, user-scalable=yes"
+    />
     <style>
       html {
         font-family: BlinkMacSystemFont,-apple-system,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,"Fira Sans","Droid Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -33,17 +36,6 @@
       }
       a:hover {
         color: #000;
-      }
-      button {
-        color: #fff;
-        background-color: #3298dc;
-        border-color: transparent;
-        cursor: pointer;
-        text-align: center;
-      }
-      button:hover {
-        background-color: #2793da;
-        flex: none;
       }
       .spacer {
         flex: auto;
@@ -99,9 +91,20 @@
     </header>
     <main id="main"></main>
     <footer>
-      <button id="dl-button">Download data as JSON</button>
+      <a href="data.json" download="benchmark_data.json"
+        >Download data as JSON</a
+      >
       <div class="spacer"></div>
-      <div class="small">Powered by <a rel="noopener" href="https://github.com/marketplace/actions/continuous-benchmark">github-action-benchmark</a></div>
+      <a href="data.csv" download="benchmark_data.csv">Download data as CSV</a>
+      <div class="spacer"></div>
+      <div class="small">
+        Powered by
+        <a
+          rel="noopener"
+          href="https://github.com/marketplace/actions/continuous-benchmark"
+          >github-action-benchmark</a
+        >
+      </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.2/dist/Chart.min.js"></script>
@@ -151,15 +154,6 @@
           const repoLink = document.getElementById('repository-link');
           repoLink.href = data.repoUrl;
           repoLink.textContent = data.repoUrl;
-
-          // Render footer
-          document.getElementById('dl-button').onclick = () => {
-            const dataUrl = 'data:,' + JSON.stringify(data, null, 2);
-            const a = document.createElement('a');
-            a.href = dataUrl;
-            a.download = 'benchmark_data.json';
-            a.click();
-          };
 
           // Prepare data points for charts
           return Object.keys(data.entries).map(name => ({
@@ -274,7 +268,11 @@
           }
         }
 
-        renderAllChars(init()); // Start
+        if (window.BENCHMARK_DATA) {
+          renderAllChars(init());
+        } else {
+          document.getElementById('main').textContent = 'Benchmark history is unavailable.';
+        }
       })();
     </script>
   </body>

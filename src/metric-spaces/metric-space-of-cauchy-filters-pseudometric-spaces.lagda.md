@@ -465,6 +465,47 @@ module _
 
 ## Properties
 
+### The unit map of Cauchy filters of pseudometric spaces maps filter points to neighbors in the metric space of Cauchy filters
+
+```agda
+module _
+  {l1 l2 : Level} (M : Pseudometric-Space l1 l2)
+  (V : cauchy-filter-Pseudometric-Space l2 M)
+  where
+
+  is-in-neighborhood-map-unit-is-in-cauchy-filter-Pseudometric-Space :
+    (ε : ℚ⁺) →
+    (x : type-Pseudometric-Space M) →
+    is-in-cauchy-filter-Pseudometric-Space M V ε x →
+    neighborhood-cauchy-filter-Pseudometric-Space
+      ( M)
+      ( ε)
+      ( V)
+      ( map-unit-cauchy-filter-Pseudometric-Space M x)
+  is-in-neighborhood-map-unit-is-in-cauchy-filter-Pseudometric-Space
+    ε x Vx (α , β , y , z) Vy Nxz =
+    tr
+      ( is-upper-bound-dist-Pseudometric-Space M y z)
+      ( ap (add-ℚ⁺ α) (commutative-add-ℚ⁺ ε β) ∙ inv (associative-add-ℚ⁺ α β ε))
+      ( is-bounded-cauchy-filter-Pseudometric-Space
+        ( M)
+        ( V)
+        ( α)
+        ( ε +ℚ⁺ β)
+        ( y)
+        ( z)
+        ( Vy)
+        ( is-enclosing-cauchy-filter-Pseudometric-Space
+          ( M)
+          ( V)
+          ( ε)
+          ( β)
+          ( x)
+          ( z)
+          ( Vx)
+          ( Nxz)))
+```
+
 ### The unit map is an isometry
 
 ```agda
@@ -477,33 +518,11 @@ module _
       ( M)
       ( pseudometric-space-cauchy-filter-Pseudometric-Space l2 M)
       ( map-unit-cauchy-filter-Pseudometric-Space M)
-  is-short-map-unit-cauchy-filter-Pseudometric-Space
-    d y z Nyz (α , β , u , v) Nyu Nzv =
-    inv-tr
-      ( is-upper-bound-dist-Pseudometric-Space M u v)
-      ( associative-add-ℚ⁺ α β d ∙
-        ap (add-ℚ⁺ α) (commutative-add-ℚ⁺ β d) ∙
-        inv (associative-add-ℚ⁺ α d β))
-      ( Nuv)
-    where
-
-    Nuv : neighborhood-Pseudometric-Space M (α +ℚ⁺ d +ℚ⁺ β) u v
-    Nuv =
-      triangular-neighborhood-Pseudometric-Space M
-        ( u)
-        ( z)
-        ( v)
-        ( α +ℚ⁺ d)
-        ( β)
-        ( Nzv)
-        ( triangular-neighborhood-Pseudometric-Space M
-          ( u)
-          ( y)
-          ( z)
-          ( α)
-          ( d)
-          ( Nyz)
-          ( symmetric-neighborhood-Pseudometric-Space M α y u Nyu))
+  is-short-map-unit-cauchy-filter-Pseudometric-Space d y =
+    is-in-neighborhood-map-unit-is-in-cauchy-filter-Pseudometric-Space
+      ( M)
+      ( map-unit-cauchy-filter-Pseudometric-Space M y)
+      ( d)
 
   is-expansive-map-unit-cauchy-filter-Pseudometric-Space :
     is-expansive-map-Pseudometric-Space
