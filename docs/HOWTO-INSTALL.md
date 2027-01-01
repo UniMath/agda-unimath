@@ -42,8 +42,11 @@ The following tools are also needed if you wish to
    ```shell
    make install-website-dev
    ```
-4. `graphviz` with the `sfdp` layout engine. On Ubuntu, install both `graphviz`
-   and `libgvplugin-neato-layout8`.
+4. [`graphviz`](https://graphviz.org/) with the `sfdp` layout engine. On Ubuntu,
+   install it with
+   ```shell
+   sudo apt install graphviz libgvplugin-neato-layout8
+   ```
 
 All of these can also be installed in one go by using `nix`. In the section
 [Creating a setup for contributors](#contributor-setup) we will walk you through
